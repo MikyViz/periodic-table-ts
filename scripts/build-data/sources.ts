@@ -123,7 +123,11 @@ export const REFERENCE_COMPILATION_SOURCE: DataSource = {
     'TODO(maintainer): verify precision/uncertainty digits for radii, electronegativity, ' +
     'ionization energies beyond the first, electron affinity, melting/boiling point, density, ' +
     'and oxidation states against primary literature before relying on them for ' +
-    'publication-grade accuracy. A confidence pass (see chat history) already nulled out the ' +
+    'publication-grade accuracy. Exception: Ge and Sn electronAffinity were checked against ' +
+    'Andersen, Haugen, Hotop, J. Phys. Chem. Ref. Data 28, 1511 (1999), Table 3 (see ' +
+    'raw-elements.ts and scripts/null-disputed-values.ts); all other electronAffinity values ' +
+    'remain unverified against a primary source, same as the rest of this TODO. A confidence ' +
+    'pass (see chat history) already nulled out the ' +
     'lowest-confidence guesses (flat actinide electronegativity filler, several Bk/Cf/Es ' +
     'thermophysical values, unconfirmed Rf/Db/Sg/Cn ionization energies, and the 9 ' +
     'unconfirmed superheavy-element colors) rather than keep them as invented-looking numbers. ' +

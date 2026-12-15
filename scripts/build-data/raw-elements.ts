@@ -933,7 +933,9 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     covalentRadius: 120,
     vdwRadius: 211,
     ionizationEnergies: ie(762.2),
-    // was 119.0; sources disagree by >5% (see data/VERIFICATION_TODO.md)
+    // electronAffinity: Andersen, Haugen, Hotop, J. Phys. Chem. Ref. Data 28,
+    // 1511 (1999), Table 3: 1.232 712(15) eV -> 118.9 kJ/mol (x 96.48533212).
+    electronAffinity: 118.9,
     oxidationStates: states([4], [2]),
     standardState: 'solid',
     meltingPoint: 1211.4,
@@ -1444,7 +1446,9 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     covalentRadius: 139,
     vdwRadius: 217,
     ionizationEnergies: ie(708.6),
-    // was 107.3; sources disagree by >5% (see data/VERIFICATION_TODO.md)
+    // electronAffinity: Andersen, Haugen, Hotop, J. Phys. Chem. Ref. Data 28,
+    // 1511 (1999), Table 3: 1.112 066(15) eV -> 107.3 kJ/mol (x 96.48533212).
+    electronAffinity: 107.3,
     oxidationStates: states([4, 2]),
     standardState: 'solid',
     meltingPoint: 505.08,

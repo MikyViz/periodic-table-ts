@@ -4,8 +4,6 @@
  * Produced by `npm run build:data` (scripts/build-data/generate.ts) from
  * scripts/build-data/raw-elements.ts. Edit the raw data and regenerate
  * instead of editing this file directly.
- *
- * Generated at: 2026-12-01T15:11:18.218Z
  */
 import type { DataSource, Element } from '../types.js';
 
@@ -51,7 +49,7 @@ export const REFERENCE_COMPILATION_SOURCE: DataSource = {
   "name": "Standard reference compilation (CRC Handbook of Chemistry and Physics; NIST WebBook)",
   "license": "Factual/physical-constant data; not copied from any CC BY-SA text",
   "retrievedAt": "2026-11-17",
-  "notes": "TODO(maintainer): verify precision/uncertainty digits for radii, electronegativity, ionization energies beyond the first, electron affinity, melting/boiling point, density, and oxidation states against primary literature before relying on them for publication-grade accuracy. A confidence pass (see chat history) already nulled out the lowest-confidence guesses (flat actinide electronegativity filler, several Bk/Cf/Es thermophysical values, unconfirmed Rf/Db/Sg/Cn ionization energies, and the 9 unconfirmed superheavy-element colors) rather than keep them as invented-looking numbers. meltingPoint/boilingPoint are both reported at 1 atm; `null` means the substance does not melt/boil at 1 atm at all (e.g. helium has no melting point at 1 atm down to 0 K) or sublimates/decomposes instead of following a normal solid->liquid->gas path at 1 atm — see the per-element comment in raw-elements.ts for the specific reason and the removed old value, where applicable."
+  "notes": "TODO(maintainer): verify precision/uncertainty digits for radii, electronegativity, ionization energies beyond the first, electron affinity, melting/boiling point, density, and oxidation states against primary literature before relying on them for publication-grade accuracy. Exception: Ge and Sn electronAffinity were checked against Andersen, Haugen, Hotop, J. Phys. Chem. Ref. Data 28, 1511 (1999), Table 3 (see raw-elements.ts and scripts/null-disputed-values.ts); all other electronAffinity values remain unverified against a primary source, same as the rest of this TODO. A confidence pass (see chat history) already nulled out the lowest-confidence guesses (flat actinide electronegativity filler, several Bk/Cf/Es thermophysical values, unconfirmed Rf/Db/Sg/Cn ionization energies, and the 9 unconfirmed superheavy-element colors) rather than keep them as invented-looking numbers. meltingPoint/boilingPoint are both reported at 1 atm; `null` means the substance does not melt/boil at 1 atm at all (e.g. helium has no melting point at 1 atm down to 0 K) or sublimates/decomposes instead of following a normal solid->liquid->gas path at 1 atm — see the per-element comment in raw-elements.ts for the specific reason and the removed old value, where applicable."
 };
 
 export const ELEMENTS: readonly Element[] = [
@@ -1788,7 +1786,7 @@ export const ELEMENTS: readonly Element[] = [
         "value": 762.2
       }
     ],
-    "electronAffinity": null,
+    "electronAffinity": 118.9,
     "oxidationStates": [
       {
         "value": 4,
@@ -2769,7 +2767,7 @@ export const ELEMENTS: readonly Element[] = [
         "value": 708.6
       }
     ],
-    "electronAffinity": null,
+    "electronAffinity": 107.3,
     "oxidationStates": [
       {
         "value": 4,
