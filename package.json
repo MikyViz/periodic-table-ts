@@ -55,6 +55,7 @@
     "format:check": "prettier --check .",
     "typecheck": "tsc --noEmit",
     "check:todos": "tsx scripts/check-todos.ts",
+    "check:generated": "npm run build:data && git diff --exit-code -- src/data/elements.ts",
     "prepublishOnly": "npm run typecheck && npm test && npm run build && npm run check:todos"
   },
   "keywords": [

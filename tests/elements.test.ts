@@ -285,6 +285,40 @@ describe('element data integrity', () => {
     expect(byClass.get('Fe')?.estimated).toBeUndefined();
   });
 
+  it('every field listed in `estimated` has a non-null value on that element', () => {
+    for (const el of elements) {
+      for (const field of el.estimated ?? []) {
+        const value = el[field];
+        expect(
+          value,
+          `${el.symbol} (Z=${String(el.atomicNumber)}): \`estimated\` lists "${field}", ` +
+            `but that field is null/undefined`,
+        ).not.toBeNull();
+        expect(value).not.toBeUndefined();
+      }
+    }
+  });
+
+  it('has Ge and Sn electronAffinity restored per Andersen/Haugen/Hotop 1999, Table 3', () => {
+    // T. Andersen, H. K. Haugen, H. Hotop, "Binding Energies in Atomic
+    // Negative Ions: III", J. Phys. Chem. Ref. Data 28, 1511 (1999), Table 3
+    // recommended electron affinities (not PubChem's, which disagree):
+    //   Ge: 1.232 712(15) eV
+    //   Sn: 1.112 066(15) eV
+    const GE_EA_EV = 1.232712;
+    const SN_EA_EV = 1.112066;
+    const EV_TO_KJ_MOL = 96.48533212;
+
+    const byClass = new Map<string, Element>(elements.map((el) => [el.symbol, el]));
+    expect(byClass.get('Ge')?.electronAffinity).toBe(118.9);
+    expect(byClass.get('Sn')?.electronAffinity).toBe(107.3);
+
+    const geDiff = Math.abs((byClass.get('Ge')?.electronAffinity ?? 0) - GE_EA_EV * EV_TO_KJ_MOL);
+    const snDiff = Math.abs((byClass.get('Sn')?.electronAffinity ?? 0) - SN_EA_EV * EV_TO_KJ_MOL);
+    expect(geDiff).toBeLessThanOrEqual(0.1);
+    expect(snDiff).toBeLessThanOrEqual(0.1);
+  });
+
   it('boilingPoint is strictly greater than meltingPoint when both are known', () => {
     for (const el of elements) {
       if (el.meltingPoint !== null && el.boilingPoint !== null) {
