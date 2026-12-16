@@ -318,6 +318,12 @@ describe('element data integrity', () => {
     expect(snDiff).toBeLessThanOrEqual(0.1);
   });
 
+  it('withholds atomicRadius for every element until the Slater 1964 table is checked', () => {
+    for (const el of elements) {
+      expect(el.atomicRadius, `${el.symbol}: atomicRadius must stay null for now`).toBeNull();
+    }
+  });
+
   it('boilingPoint is strictly greater than meltingPoint when both are known', () => {
     for (const el of elements) {
       if (el.meltingPoint !== null && el.boilingPoint !== null) {
