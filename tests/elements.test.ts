@@ -272,10 +272,9 @@ describe('element data integrity', () => {
     expect(byClass.get('Ac')?.estimated).toEqual(
       expect.arrayContaining(['boilingPoint', 'density']),
     );
-    // meltingPoint was nulled (>5% PubChem disagreement, see
-    // data/VERIFICATION_TODO.md), so it's no longer a present estimated value.
+    // meltingPoint was an estimate (1500 K), replaced by 1323 K (1050 °C: RSC, Merck Index), so it is no longer flagged as estimated.
     expect(byClass.get('Ac')?.estimated).not.toContain('meltingPoint');
-    expect(byClass.get('Ac')?.meltingPoint).toBeNull();
+    expect(byClass.get('Ac')?.meltingPoint).toBe(1323);
     expect(byClass.get('At')?.estimated).toContain('meltingPoint');
     expect(byClass.get('Fm')?.estimated).toContain('ionizationEnergies');
     expect(byClass.get('Md')?.estimated).toContain('ionizationEnergies');

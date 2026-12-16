@@ -4927,7 +4927,7 @@ export const ELEMENTS: readonly Element[] = [
       }
     ],
     "standardState": "solid",
-    "meltingPoint": null,
+    "meltingPoint": 1323,
     "boilingPoint": 3500,
     "density": 10.07,
     "discoveredYear": 1899,

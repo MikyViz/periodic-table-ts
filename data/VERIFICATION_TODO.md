@@ -39,7 +39,6 @@ removed from raw-elements.ts (see the "was <value>" comment left in place).
 | 77  | Ir     | boilingPoint | 4403      |
 | 88  | Ra     | boilingPoint | 2010      |
 | 88  | Ra     | density      | 5.5       |
-| 89  | Ac     | meltingPoint | 1500      |
 | 95  | Am     | boilingPoint | 2880      |
 | 95  | Am     | density      | 12        |
 

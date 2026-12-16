@@ -2469,7 +2469,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     ionizationEnergies: ie(519.1),
     oxidationStates: states([3]),
     standardState: 'solid',
-    // was 1500; sources disagree by >5% (see data/VERIFICATION_TODO.md)
+    meltingPoint: 1323, // 1050 °C: RSC periodic table; Merck Index lists 1050 ±50 °C. Earlier 1500 K was an estimate.
     boilingPoint: 3500,
     density: 10.07,
     discoveredYear: 1899,
