@@ -79,15 +79,15 @@ export const GROUND_STATE_CONFIG_SOURCE: DataSource = {
  */
 export const RADIUS_SCALE_SOURCE: DataSource = {
   name:
-    'atomicRadius: Slater empirical atomic radii (J.C. Slater, J. Chem. Phys. 41, 3199, 1964); ' +
+    'atomicRadius: withheld (always null in this release, no source checked yet); ' +
     'covalentRadius: single-bond covalent radii (Cordero et al., Dalton Trans., 2832-2838, ' +
     '2008); vdwRadius: Bondi-type van der Waals radii (A. Bondi, J. Phys. Chem. 68, 441, 1964), ' +
     'extended per Mantina et al. (J. Phys. Chem. A 113, 5806, 2009) and Alvarez ' +
     '(Dalton Trans. 42, 8617, 2013)',
-  license:
-    'Values reproduced from these peer-reviewed compilations are factual/physical-constant data',
+  license: 'Not reviewed: the terms of the cited radius compilations have not been checked yet',
   retrievedAt: '2026-11-17',
   notes:
+    'atomicRadius is always null in this release: it is withheld until checked against its primary source. ' +
     'All three are in picometres (pm). `null` means no reliable value exists under that ' +
     'specific scale for that element (common for transition metals/lanthanides/actinides in ' +
     'the vdwRadius case, and for most elements beyond Cf in all three cases). ' +

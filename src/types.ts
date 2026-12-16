@@ -196,9 +196,9 @@ export interface Element {
   /** Pauling electronegativity (dimensionless); `null` if not assigned/known. */
   electronegativityPauling: number | null;
   /**
-   * Empirical atomic radius, in pm — the Slater-type empirical radius
-   * compiled by J.C. Slater (1964) and widely reproduced in general
-   * chemistry references. `null` if no reliable value exists.
+   * Reserved: always `null` in this release. Empirical atomic radii (Slater,
+   * 1964) are withheld until the values have been checked against the
+   * primary table. Do not rely on this field.
    */
   atomicRadius: number | null;
   /**
