@@ -207,10 +207,9 @@ export interface Element {
    */
   covalentRadius: number | null;
   /**
-   * Van der Waals radius, in pm, Bondi-type (1964) as commonly extended by
-   * later compilations (e.g. Mantina et al. 2009; Alvarez 2013). `null` if
-   * unknown — most transition metals, lanthanides/actinides, and
-   * superheavy elements have no well-established value.
+   * Reserved: always `null` in this release. Van der Waals radii are withheld
+   * until a single published scale is chosen and checked against its primary
+   * table. Do not rely on this field.
    */
   vdwRadius: number | null;
   /** Successive ionization energies, in kJ/mol, ordered by `order`. */

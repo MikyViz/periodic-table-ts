@@ -346,6 +346,12 @@ describe('element data integrity', () => {
     }
   });
 
+  it('withholds vdwRadius for every element until a single published scale is chosen and checked', () => {
+    for (const el of elements) {
+      expect(el.vdwRadius, `${el.symbol}: vdwRadius must stay null for now`).toBeNull();
+    }
+  });
+
   it('known reference elements have the expected key properties', () => {
     const byClass = new Map<string, Element>(elements.map((el) => [el.symbol, el]));
     expect(byClass.get('H')?.atomicMass.value).toBeCloseTo(1.008, 3);
