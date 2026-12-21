@@ -247,12 +247,12 @@ export interface Element {
    * `undefined` (not an empty array) when every populated field on this
    * element is a direct measurement.
    *
-   * TODO(maintainer): for `ionizationEnergies`, this flag is currently set
-   * for every element NIST SRD 111 marks with either a "(" (parenthesized)
-   * or a "[" (bracketed) value, without distinguishing between the two —
-   * read NIST's own legend for what each marker specifically means (do not
-   * guess) and refine this definition/split the flag if the two categories
-   * warrant different handling.
+   * For `ionizationEnergies`, this flag is set for every element whose NIST
+   * value is marked with square brackets (determined by interpolation,
+   * extrapolation or another semi-empirical procedure) or with parentheses
+   * (from an ab-initio calculation, or otherwise not derived from evaluated
+   * experimental data), per the legend in NIST's Atomic Spectra Database help
+   * for ionization energies. The flag does not distinguish between the two.
    */
   estimated?: (keyof Element)[];
 }

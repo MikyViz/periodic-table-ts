@@ -2733,9 +2733,8 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     block: 'f',
     category: 'actinide',
     nobleGasCore: 'Rn',
-    // TODO(maintainer): ground-state configuration per a 2015 ionization-energy
-    // measurement (Sato et al., Nature) suggests a 7p-like valence electron
-    // (7s2 7p1) rather than the "regular" 6d1 7s2 extrapolation; verify.
+    // Matches the NIST SRD 111 ground-state configuration (checked by
+    // tests/nist.test.ts); the "regular" 6d1 7s2 extrapolation would differ.
     valenceConfig: '5f14 7s2 7p1',
     ionizationEnergies: ie(478.6),
     oxidationStates: states([3]),

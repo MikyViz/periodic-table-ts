@@ -60,9 +60,7 @@ was checked and what was not.
 | Hebrew names                                               | none                        | Not yet checked against the Academy of the Hebrew Language list                                                                                            |
 
 Fields whose value is estimated, extrapolated or predicted rather than
-measured are listed in that element's `estimated` array. See the
-`TODO(maintainer)` comments in `scripts/build-data/raw-elements.ts` and
-`sources.ts` for what still needs checking.
+measured are listed in that element's `estimated` array. See the notes in `scripts/build-data/sources.ts` for what is not verified.
 
 ### Formula parsing rules
 

@@ -105,26 +105,25 @@ export const DENSITY_CONDITIONS_SOURCE: DataSource = {
 };
 
 export const REFERENCE_COMPILATION_SOURCE: DataSource = {
-  name: 'Standard reference compilation (CRC Handbook of Chemistry and Physics; NIST WebBook)',
-  license: 'Factual/physical-constant data; not copied from any CC BY-SA text',
+  name: 'Reference compilation (specific source not documented)',
+  license: 'Not reviewed: the origin and terms of these values have not been checked',
   retrievedAt: '2026-11-17',
   notes:
-    'TODO(maintainer): verify precision/uncertainty digits for radii, electronegativity, ' +
-    'ionization energies beyond the first, electron affinity, melting/boiling point, density, ' +
-    'and oxidation states against primary literature before relying on them for ' +
-    'publication-grade accuracy. Exception: Ge and Sn electronAffinity were checked against ' +
-    'Andersen, Haugen, Hotop, J. Phys. Chem. Ref. Data 28, 1511 (1999), Table 3 (see ' +
-    'raw-elements.ts and scripts/null-disputed-values.ts); all other electronAffinity values ' +
-    'remain unverified against a primary source, same as the rest of this TODO. A confidence ' +
-    'pass (see chat history) already nulled out the ' +
-    'lowest-confidence guesses (flat actinide electronegativity filler, several Bk/Cf/Es ' +
-    'thermophysical values, unconfirmed Rf/Db/Sg/Cn ionization energies, and the 9 ' +
-    'unconfirmed superheavy-element colors) rather than keep them as invented-looking numbers. ' +
+    'Not verified against primary literature: electronegativity, ionization energies beyond ' +
+    'the first, electron affinity, melting/boiling point, density, oxidation states, colors, ' +
+    'discovery metadata and appearance/summary text. The repo does not document a specific ' +
+    'source for these values; check them against primary literature before relying on them ' +
+    'for publication-grade accuracy. Exception: Ge and Sn electronAffinity were checked ' +
+    'against Andersen, Haugen, Hotop, J. Phys. Chem. Ref. Data 28, 1511 (1999), Table 3. ' +
+    'Low-confidence values (flat actinide electronegativity filler, several Bk/Cf/Es ' +
+    'thermophysical values, unconfirmed Rf/Db/Sg/Cn ionization energies, the 9 unconfirmed ' +
+    'superheavy-element colors) and values that disagreed with PubChem without a settled ' +
+    'third source were set to null rather than kept. ' +
     'meltingPoint/boilingPoint are both reported at 1 atm; `null` means the substance does not ' +
     'melt/boil at 1 atm at all (e.g. helium has no melting point at 1 atm down to 0 K) or ' +
-    'sublimates/decomposes instead of following a normal solid->liquid->gas path at 1 atm — see ' +
-    'the per-element comment in raw-elements.ts for the specific reason and the removed old ' +
-    'value, where applicable.',
+    'sublimates/decomposes instead of following a normal solid->liquid->gas path at 1 atm; ' +
+    'see the per-element comment in raw-elements.ts for the specific reason and the removed ' +
+    'old value, where applicable.',
 };
 
 /**
