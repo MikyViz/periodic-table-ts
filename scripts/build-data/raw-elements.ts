@@ -19,12 +19,11 @@
  *   table says otherwise. See the `REFERENCE_COMPILATION_SOURCE` TODO in
  *   `sources.ts`.
  *
- * TODO(maintainer): for Z=104-118 (Rf..Og), thermophysical/chemical
- * properties are largely unmeasured and are omitted here (generate.ts
- * coerces the omission to `null`); `category` is `'unknown'` for Z >= 110,
- * and 9 elements (Ds, Rg, Cn, Nh, Fl, Mc, Lv, Ts, Og) have no `cpkColor`/
- * `jmolColor` at all (also `null`) since no confirmed Jmol/CPK hex value
- * could be verified for them.
+ * Note: for Z=104-118 (Rf..Og), thermophysical/chemical properties are
+ * largely unmeasured and are omitted here (generate.ts coerces the omission
+ * to `null`); `category` is `'unknown'` for Z >= 110, and 9 elements (Ds, Rg,
+ * Cn, Nh, Fl, Mc, Lv, Ts, Og) have no `cpkColor`/`jmolColor` (also `null`)
+ * because no confirmed Jmol/CPK hex value could be verified for them.
  *
  * TODO(maintainer): `names.he` (Hebrew) is a best-effort transliteration,
  * especially for lanthanides/actinides/superheavy elements — verify against
@@ -32,10 +31,6 @@
  * `latinName` is only set for the ~11 elements with a classical Latin
  * symbol etymology (Na, K, Fe, Cu, Ag, Sn, Sb, W, Au, Hg, Pb); it is left
  * unset (not a placeholder) for the rest.
- *
- * See the chat history for this session for the full list of specific
- * low-confidence values that were removed (nulled) rather than kept as
- * invented-looking numbers during the Phase 2 hardening pass.
  */
 
 import { ie, names, states, type RawElementInput } from './raw-types.js';
@@ -420,11 +415,6 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Ne',
     valenceConfig: '3s2 3p2',
     electronegativityPauling: 1.9,
-    // TODO(maintainer): atomicRadius was 111 pm, identical to covalentRadius —
-    // suspected transcription error (Slater's empirical atomicRadius and
-    // Cordero et al.'s covalentRadius are different scales and should not
-    // coincide exactly); nulled until a correct, independently-sourced
-    // atomicRadius is found.
     covalentRadius: 111,
     // vdwRadius withheld (was 210): the source scale was mixed across elements and not checked against a primary table
     ionizationEnergies: ie(786.5),
@@ -454,10 +444,6 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Ne',
     valenceConfig: '3s2 3p3',
     electronegativityPauling: 2.19,
-    // TODO(maintainer): atomicRadius was 107 pm, identical to covalentRadius —
-    // suspected transcription error (different physical scales should not
-    // coincide exactly); nulled until a correct, independently-sourced
-    // atomicRadius is found.
     covalentRadius: 107,
     // vdwRadius withheld (was 180): the source scale was mixed across elements and not checked against a primary table
     ionizationEnergies: ie(1011.8),
@@ -485,10 +471,6 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Ne',
     valenceConfig: '3s2 3p4',
     electronegativityPauling: 2.58,
-    // TODO(maintainer): atomicRadius was 105 pm, identical to covalentRadius —
-    // suspected transcription error (different physical scales should not
-    // coincide exactly); nulled until a correct, independently-sourced
-    // atomicRadius is found.
     covalentRadius: 105,
     // vdwRadius withheld (was 180): the source scale was mixed across elements and not checked against a primary table
     ionizationEnergies: ie(999.6),
@@ -514,10 +496,6 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Ne',
     valenceConfig: '3s2 3p5',
     electronegativityPauling: 3.16,
-    // TODO(maintainer): atomicRadius was 102 pm, identical to covalentRadius —
-    // suspected transcription error (different physical scales should not
-    // coincide exactly); nulled until a correct, independently-sourced
-    // atomicRadius is found.
     covalentRadius: 102,
     // vdwRadius withheld (was 175): the source scale was mixed across elements and not checked against a primary table
     ionizationEnergies: ie(1251.2),
@@ -819,10 +797,6 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Ar',
     valenceConfig: '3d8 4s2',
     electronegativityPauling: 1.91,
-    // TODO(maintainer): atomicRadius was 124 pm, identical to covalentRadius —
-    // suspected transcription error (different physical scales should not
-    // coincide exactly); nulled until a correct, independently-sourced
-    // atomicRadius is found.
     covalentRadius: 124,
     ionizationEnergies: ie(737.1),
     electronAffinity: 112.0,
@@ -902,10 +876,6 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Ar',
     valenceConfig: '3d10 4s2 4p1',
     electronegativityPauling: 1.81,
-    // TODO(maintainer): atomicRadius was 122 pm, identical to covalentRadius —
-    // suspected transcription error (different physical scales should not
-    // coincide exactly); nulled until a correct, independently-sourced
-    // atomicRadius is found.
     covalentRadius: 122,
     // vdwRadius withheld (was 187): the source scale was mixed across elements and not checked against a primary table
     ionizationEnergies: ie(578.8),
@@ -963,22 +933,16 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Ar',
     valenceConfig: '3d10 4s2 4p3',
     electronegativityPauling: 2.18,
-    // TODO(maintainer): atomicRadius was 119 pm, identical to covalentRadius —
-    // suspected transcription error (different physical scales should not
-    // coincide exactly); nulled until a correct, independently-sourced
-    // atomicRadius is found.
     covalentRadius: 119,
     // vdwRadius withheld (was 185): the source scale was mixed across elements and not checked against a primary table
     ionizationEnergies: ie(944.5),
     electronAffinity: 78.2,
     oxidationStates: states([3, 5], [-3]),
     standardState: 'solid',
-    // TODO(maintainer): As sublimates at 1 atm rather than melting — it has no
-    // liquid phase at 1 atm (its triple point is at ~3.63 MPa, far above 1
-    // atm). Old values nulled: meltingPoint=1090 (that pressurized triple
-    // point, not a 1-atm melting point), boilingPoint=887 (actually its 1-atm
-    // sublimation point, not a true boiling point above a liquid). Decide
-    // whether to add a `sublimationPoint` field for elements like this.
+    // As sublimates at 1 atm rather than melting, so meltingPoint and boilingPoint
+    // are null. Old values removed: meltingPoint=1090 (the pressurized triple point,
+    // not a 1-atm melting point) and boilingPoint=887 (the 1-atm sublimation point,
+    // not a true boiling point). This release has no `sublimationPoint` field.
     density: 5.776,
     discoveredYear: 1250,
     discoveredBy: 'Albertus Magnus',
@@ -998,10 +962,6 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Ar',
     valenceConfig: '3d10 4s2 4p4',
     electronegativityPauling: 2.55,
-    // TODO(maintainer): atomicRadius was 120 pm, identical to covalentRadius —
-    // suspected transcription error (different physical scales should not
-    // coincide exactly); nulled until a correct, independently-sourced
-    // atomicRadius is found.
     covalentRadius: 120,
     // vdwRadius withheld (was 190): the source scale was mixed across elements and not checked against a primary table
     ionizationEnergies: ie(941.0),
@@ -1029,10 +989,6 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Ar',
     valenceConfig: '3d10 4s2 4p5',
     electronegativityPauling: 2.96,
-    // TODO(maintainer): atomicRadius was 120 pm, identical to covalentRadius —
-    // suspected transcription error (different physical scales should not
-    // coincide exactly); nulled until a correct, independently-sourced
-    // atomicRadius is found.
     covalentRadius: 120,
     // vdwRadius withheld (was 185): the source scale was mixed across elements and not checked against a primary table
     ionizationEnergies: ie(1139.9),
