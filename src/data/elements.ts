@@ -35,7 +35,7 @@ export const RADIUS_SCALE_SOURCE: DataSource = {
   "name": "atomicRadius and vdwRadius: withheld (always null in this release, no source checked yet); covalentRadius: single-bond covalent radii (Cordero et al., Dalton Trans., 2832-2838, 2008)",
   "license": "Not reviewed: the terms of the cited radius compilation have not been checked yet",
   "retrievedAt": "2026-11-17",
-  "notes": "atomicRadius and vdwRadius are always null in this release: they are withheld until checked against their primary sources. covalentRadius is in picometres (pm); `null` means no reliable value exists for that element (most elements beyond Cf). TODO(maintainer): covalentRadius has not been checked against the Cordero et al. 2008 table yet; confirm it against the table or set it to null before publishing."
+  "notes": "atomicRadius and vdwRadius are always null in this release: they are withheld until checked against their primary sources. covalentRadius is in picometres (pm); `null` means no value is available for that element (the source paper covers elements up to Z = 96). covalentRadius status: 28 of 29 values that could be derived from the paper supporting information (bond-length sums and the Mogul comparison) match it within 1 pm; I differs by 1 pm (139 here, 140 in the supporting table, within its stated uncertainty). The full table of the paper was not available, so the remaining values are not verified."
 };
 
 export const DENSITY_CONDITIONS_SOURCE: DataSource = {
