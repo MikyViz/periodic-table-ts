@@ -12,7 +12,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/MikyViz/periodicTabel_MooseBro.git"
+    "url": "git+https://github.com/MikyViz/periodic-table-ts.git"
+  },
+  "homepage": "https://github.com/MikyViz/periodic-table-ts#readme",
+  "bugs": {
+    "url": "https://github.com/MikyViz/periodic-table-ts/issues"
   },
   "exports": {
     ".": {

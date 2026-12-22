@@ -176,6 +176,3 @@ npm run typecheck   # tsc --noEmit
 ## License
 
 MIT — see [LICENSE](./LICENSE).
-
-<!-- TODO(maintainer): confirm `repository.url` in package.json is the final
-public repository location before publishing to npm. -->
