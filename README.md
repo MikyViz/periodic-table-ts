@@ -145,11 +145,11 @@ getLongestLivedIsotope('K'); // a stable isotope (K-39), not radioactive K-40
 
 #### Data sources and licenses
 
-| Dataset                                                             | Source                                                                                                                       | License                                                                                                                   |
-| ------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| Element data (mass, config, physical properties)                    | CIAAW, NIST ASD, reference-literature compilation (see above)                                                                | Terms not reviewed                                                                                                        |
-| Isotope mass & natural abundance                                    | NIST "Atomic Weights and Isotopic Compositions" (compiling AME2020 and IUPAC's "Isotopic compositions of the elements 2009") | Terms under review (NIST data)                                                                                            |
-| Isotope half-life, decay modes, longest-lived-isotope determination | NUBASE2020 (Kondev et al., Chinese Phys. C 45, 030001, 2021), via the AMDC                                                   | **TODO(maintainer)**: no explicit redistribution license found beyond a citation requirement — see `data/raw/MANIFEST.md` |
+| Dataset                                                             | Source                                                                                                                       | License                                                                   |
+| ------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| Element data (mass, config, physical properties)                    | CIAAW, NIST ASD, reference-literature compilation (see above)                                                                | Terms not reviewed                                                        |
+| Isotope mass & natural abundance                                    | NIST "Atomic Weights and Isotopic Compositions" (compiling AME2020 and IUPAC's "Isotopic compositions of the elements 2009") | Terms under review (NIST data)                                            |
+| Isotope half-life, decay modes, longest-lived-isotope determination | NUBASE2020 (Kondev et al., Chinese Phys. C 45, 030001, 2021), via the AMDC                                                   | CC BY 3.0 (the paper); attribution required, see `THIRD_PARTY_NOTICES.md` |
 
 Raw source files and full citations live in `data/raw/MANIFEST.md`. Only
 `dist/` (built output) is published to npm — `data/raw/` and
