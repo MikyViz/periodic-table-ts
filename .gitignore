@@ -8,3 +8,4 @@ Thumbs.db
 .env
 .env.*
 *.tsbuildinfo
+data/raw/pubchem_periodic_table.json
