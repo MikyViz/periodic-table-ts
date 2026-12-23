@@ -25,9 +25,11 @@
  * Cn, Nh, Fl, Mc, Lv, Ts, Og) have no `cpkColor`/`jmolColor` (also `null`)
  * because no confirmed Jmol/CPK hex value could be verified for them.
  *
- * TODO(maintainer): `names.he` (Hebrew) is a best-effort transliteration,
- * especially for lanthanides/actinides/superheavy elements — verify against
- * an authoritative Hebrew-language source before production use.
+ * Note: `names.he` (Hebrew) is a best-effort transliteration, especially for
+ * lanthanides/actinides/superheavy elements. It has not been checked against
+ * the terms database of the Academy of the Hebrew Language. 29 of the 118
+ * names differ from at least one of two public lists (science.co.il and the
+ * Hebrew Wikipedia periodic table), mostly in spelling and transliteration.
  * `latinName` is only set for the ~11 elements with a classical Latin
  * symbol etymology (Na, K, Fe, Cu, Ag, Sn, Sb, W, Au, Hg, Pb); it is left
  * unset (not a placeholder) for the rest.
