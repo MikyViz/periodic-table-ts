@@ -9,9 +9,9 @@ export default defineConfig({
   target: 'es2022',
   outDir: 'dist',
   dts: true,
-  sourcemap: true,
+  sourcemap: false,
   clean: true,
-  splitting: false,
+  splitting: true,
   treeshake: true,
   tsconfig: 'tsconfig.build.json',
 });
