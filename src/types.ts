@@ -101,8 +101,11 @@ export interface LocalizedNames {
  *   Tl, Pb.
  * - `'longest-lived-isotope'`: the element has no IUPAC standard atomic
  *   weight at all (no stable isotope and no consistent natural abundance);
- *   `value` is the mass number of the longest-lived known isotope, per
- *   common IUPAC bracket-notation convention (e.g. technetium, "[97]").
+ *   `value` is the mass number of the isotope with the longest half-life in
+ *   NUBASE2020 (measured half-lives are preferred over estimated ones). This
+ *   is the rule of this library and may differ from the bracketed mass
+ *   numbers in other periodic tables. For some superheavy elements the
+ *   underlying half-lives have uncertainties above 50%.
  */
 export type AtomicMassKind = 'standard' | 'conventional' | 'longest-lived-isotope';
 

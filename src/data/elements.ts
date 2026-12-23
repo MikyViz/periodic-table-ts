@@ -5674,7 +5674,7 @@ export const ELEMENTS: readonly Element[] = [
       "he": "לורנציום"
     },
     "atomicMass": {
-      "value": 262,
+      "value": 266,
       "kind": "longest-lived-isotope"
     },
     "period": 7,
@@ -6021,7 +6021,7 @@ export const ELEMENTS: readonly Element[] = [
       "he": "מייטנריום"
     },
     "atomicMass": {
-      "value": 278,
+      "value": 277,
       "kind": "longest-lived-isotope"
     },
     "group": 9,
@@ -6068,7 +6068,7 @@ export const ELEMENTS: readonly Element[] = [
       "he": "דרמשטטיום"
     },
     "atomicMass": {
-      "value": 281,
+      "value": 282,
       "kind": "longest-lived-isotope"
     },
     "group": 10,
@@ -6256,7 +6256,7 @@ export const ELEMENTS: readonly Element[] = [
       "he": "פלרוביום"
     },
     "atomicMass": {
-      "value": 289,
+      "value": 290,
       "kind": "longest-lived-isotope"
     },
     "group": 14,
@@ -6454,7 +6454,7 @@ export const ELEMENTS: readonly Element[] = [
       "he": "אוגנסון"
     },
     "atomicMass": {
-      "value": 294,
+      "value": 295,
       "kind": "longest-lived-isotope"
     },
     "group": 18,

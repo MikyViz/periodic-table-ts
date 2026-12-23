@@ -32,12 +32,9 @@ describe('cross-check 3: natural abundances sum to 1 per element', () => {
 });
 
 describe('cross-check 4: stored atomicMass.value vs NUBASE2020 longest-lived isotope', () => {
-  it('documents the known, unresolved disagreements (element data intentionally not auto-edited)', () => {
+  it('has no disagreements: every stored value is the longest-lived isotope in the dataset', () => {
     const report = crossCheck(ISOTOPES, getElements());
-    const symbols = report.longestLivedDisagreements.map((line) => line.split(':')[0]);
-    // These 5 are real, NUBASE2020-evidenced disagreements found during Phase 4 —
-    // see the chat report. Resolving them is a maintainer decision, not automated.
-    expect(symbols.sort()).toEqual(['Ds', 'Fl', 'Lr', 'Mt', 'Og'].sort());
+    expect(report.longestLivedDisagreements).toEqual([]);
   });
 });
 

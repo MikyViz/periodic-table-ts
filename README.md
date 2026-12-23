@@ -155,12 +155,13 @@ Raw source files and full citations live in `data/raw/MANIFEST.md`. Only
 `dist/` (built output) is published to npm — `data/raw/` and
 `scripts/build-isotopes/` are development-only and never published.
 
-**Known data-quality findings from the Phase 4 build** (reported, not
-auto-fixed — see `scripts/build-isotopes/generate.ts`'s console output):
-for 5 elements (Lr, Mt, Ds, Fl, Og), this library's existing
-`atomicMass.value` (the previously-assumed longest-lived isotope) disagrees
-with the isotope NUBASE2020's half-life data actually identifies as
-longest-lived. Resolving these is a maintainer decision.
+**Longest-lived isotope rule.** For elements without an IUPAC standard atomic
+weight, `atomicMass.value` is the mass number of the isotope with the longest
+half-life in NUBASE2020 (measured half-lives are preferred over estimated
+ones). This can differ from the bracketed mass numbers in other periodic
+tables. For Lr, Mt, Ds, Fl and Og the half-lives behind the choice are
+uncertain by more than 50%. The isotope build prints a note, and
+`tests/isotopes.test.ts` fails, if a stored value stops matching the dataset.
 
 ## Development
 

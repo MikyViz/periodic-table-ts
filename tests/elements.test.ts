@@ -221,7 +221,7 @@ describe('element data integrity', () => {
       kind: 'longest-lived-isotope',
     });
     expect(byClass.get('Og')?.atomicMass).toMatchObject({
-      value: 294,
+      value: 295,
       kind: 'longest-lived-isotope',
     });
     // U is radioactive but has a published IUPAC standard atomic weight
