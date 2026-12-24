@@ -5,8 +5,6 @@
  * from data/raw/nist_isotopic_compositions.html and data/raw/nubase2020.txt.
  * Edit the raw data / parsers and regenerate instead of editing this file
  * directly.
- *
- * Generated at: 2026-12-23T20:04:49.503Z
  */
 import type { DataSource, Isotope } from '../types.js';
 

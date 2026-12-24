@@ -128,8 +128,6 @@ function build(): void {
  * from data/raw/nist_isotopic_compositions.html and data/raw/nubase2020.txt.
  * Edit the raw data / parsers and regenerate instead of editing this file
  * directly.
- *
- * Generated at: ${new Date().toISOString()}
  */
 import type { DataSource, Isotope } from '../types.js';
 
