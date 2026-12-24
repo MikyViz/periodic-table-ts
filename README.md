@@ -39,24 +39,28 @@ getIsotope('U-238'); // or '238U', or { z: 92, a: 238 }
 getLongestLivedIsotope('Tc'); // Tc-97 (no natural isotope exists)
 ```
 
-### Data provenance
+### Data status
 
-- **Atomic weights**: CIAAW Standard Atomic Weights (fetched directly from
-  the live table at ciaaw.org, not from memory), including the 2024
-  revisions to Gd/Lu/Zr — **verified against the CIAAW 2024 table**, per
-  the note in `scripts/build-data/sources.ts`.
-- **Electron configurations**: NIST Atomic Spectra Database ground levels
-  (public domain); Z >= 104 are theoretical predictions, not measurements
-  (see each such element's `estimated` field).
-- **Everything else** (radii, electronegativity, higher ionization energies,
-  electron affinity, melting/boiling point, density, oxidation states,
-  colors, discovery metadata, appearance/summary): standard
-  reference-literature values — **not** copied from Wikipedia or any other
-  CC BY-SA source. See the `TODO(maintainer)` comments in
-  `scripts/build-data/raw-elements.ts` and `sources.ts` for what still needs
-  verification against primary sources before production/publication use.
-  Fields whose value is estimated/extrapolated/predicted rather than
-  directly measured are listed in that element's `estimated` array.
+Not every field has been checked to the same standard. This table says what
+was checked and what was not.
+
+| Field                                                      | Source                      | Status                                                                                                                                                                      |
+| ---------------------------------------------------------- | --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Atomic mass                                                | CIAAW                       | Gd, Lu and Zr checked against the live CIAAW table                                                                                                                          |
+| Electron configuration                                     | NIST SRD 111                | Matches NIST for 108 elements (automated test); not covered by that test for the rest                                                                                       |
+| First ionization energy                                    | NIST SRD 111                | Corrected against NIST for about 20 elements; Rf-Hs values are NIST estimates, see `estimated`                                                                              |
+| Higher ionization energies                                 | reference compilation       | Not verified                                                                                                                                                                |
+| Isotope masses and abundances                              | NIST                        | Included; licence terms under review                                                                                                                                        |
+| Half-lives, decay modes                                    | NUBASE2020                  | Licence terms under review                                                                                                                                                  |
+| Electron affinity                                          | Andersen et al. 1999        | Ge and Sn checked against the paper; all other values not verified                                                                                                          |
+| Melting point, boiling point, density, electronegativity   | reference compilation       | Not verified against an independent source; values that disagreed with PubChem and could not be settled are `null`; origin of the values is not documented                  |
+| `atomicRadius`, `vdwRadius`                                | none                        | Withheld: always `null` in this release                                                                                                                                     |
+| `covalentRadius`                                           | Cordero et al. 2008 (cited) | Not yet checked against the table                                                                                                                                           |
+| Oxidation states, colors, discovery metadata, descriptions | reference compilation       | Not verified                                                                                                                                                                |
+| Hebrew names                                               | reference lists             | Not checked against the Academy of the Hebrew Language terms database; 29 of 118 names differ from at least one of two public lists, mostly in spelling and transliteration |
+
+Fields whose value is estimated, extrapolated or predicted rather than
+measured are listed in that element's `estimated` array. See the notes in `scripts/build-data/sources.ts` for what is not verified.
 
 ### Formula parsing rules
 
@@ -141,22 +145,23 @@ getLongestLivedIsotope('K'); // a stable isotope (K-39), not radioactive K-40
 
 #### Data sources and licenses
 
-| Dataset                                                             | Source                                                                                                                       | License                                                                                                                   |
-| ------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| Element data (mass, config, physical properties)                    | CIAAW, NIST ASD, reference-literature compilation (see above)                                                                | Public domain / factual data                                                                                              |
-| Isotope mass & natural abundance                                    | NIST "Atomic Weights and Isotopic Compositions" (compiling AME2020 and IUPAC's "Isotopic compositions of the elements 2009") | Public domain (US government work)                                                                                        |
-| Isotope half-life, decay modes, longest-lived-isotope determination | NUBASE2020 (Kondev et al., Chinese Phys. C 45, 030001, 2021), via the AMDC                                                   | **TODO(maintainer)**: no explicit redistribution license found beyond a citation requirement — see `data/raw/MANIFEST.md` |
+| Dataset                                                             | Source                                                                                                                       | License                                                                   |
+| ------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| Element data (mass, config, physical properties)                    | CIAAW, NIST ASD, reference-literature compilation (see above)                                                                | Terms not reviewed                                                        |
+| Isotope mass & natural abundance                                    | NIST "Atomic Weights and Isotopic Compositions" (compiling AME2020 and IUPAC's "Isotopic compositions of the elements 2009") | Terms under review (NIST data)                                            |
+| Isotope half-life, decay modes, longest-lived-isotope determination | NUBASE2020 (Kondev et al., Chinese Phys. C 45, 030001, 2021), via the AMDC                                                   | CC BY 3.0 (the paper); attribution required, see `THIRD_PARTY_NOTICES.md` |
 
 Raw source files and full citations live in `data/raw/MANIFEST.md`. Only
 `dist/` (built output) is published to npm — `data/raw/` and
 `scripts/build-isotopes/` are development-only and never published.
 
-**Known data-quality findings from the Phase 4 build** (reported, not
-auto-fixed — see `scripts/build-isotopes/generate.ts`'s console output):
-for 5 elements (Lr, Mt, Ds, Fl, Og), this library's existing
-`atomicMass.value` (the previously-assumed longest-lived isotope) disagrees
-with the isotope NUBASE2020's half-life data actually identifies as
-longest-lived. Resolving these is a maintainer decision.
+**Longest-lived isotope rule.** For elements without an IUPAC standard atomic
+weight, `atomicMass.value` is the mass number of the isotope with the longest
+half-life in NUBASE2020 (measured half-lives are preferred over estimated
+ones). This can differ from the bracketed mass numbers in other periodic
+tables. For Lr, Mt, Ds, Fl and Og the half-lives behind the choice are
+uncertain by more than 50%. The isotope build prints a note, and
+`tests/isotopes.test.ts` fails, if a stored value stops matching the dataset.
 
 ## Development
 
@@ -172,6 +177,3 @@ npm run typecheck   # tsc --noEmit
 ## License
 
 MIT — see [LICENSE](./LICENSE).
-
-<!-- TODO(maintainer): confirm `repository.url` in package.json is the final
-public repository location before publishing to npm. -->

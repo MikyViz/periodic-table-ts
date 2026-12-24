@@ -34,14 +34,21 @@ Do not hand-edit these files; re-download if the upstream source changes.
 - **Citation**: F.G. Kondev, M. Wang, W.J. Huang, S. Naimi, and G. Audi,
   "The NUBASE2020 evaluation of nuclear physics properties", Chinese
   Phys. C 45, 030001 (2021).
-- **License/terms**: TODO(maintainer) — the AMDC page states only "Any
-  work that will use these files should make reference to the original
-  papers listed above, and not to the electronic files." This is a
-  citation requirement, not an explicit redistribution license; no
-  public-domain or open-license statement was found. Please verify terms
-  directly with AMDC/IOP Publishing before redistributing `nubase2020.txt`
-  itself (as opposed to the derived, cited data in `src/isotopes/data.ts`).
+- **License/terms**: the paper is published under CC BY 3.0
+  (https://creativecommons.org/licenses/by/3.0/, per the journal page for the
+  article). The AMDC and ANL pages ask that the paper, not the electronic
+  file, be cited. See `THIRD_PARTY_NOTICES.md`.
 - **Used for**: half-life, decay modes, ground-state mass excess (used as
   a secondary mass cross-check), and — for the 34 elements with no natural
   isotope — determining the longest-lived known isotope by comparing
   half-lives across every ground-state isotope of that element.
+
+## `pubchem_periodic_table.json`
+
+- **Not tracked in git** (listed in `.gitignore`; earlier commits still
+  contain it).
+- **URL**: https://pubchem.ncbi.nlm.nih.gov/rest/pug/periodictable/JSON
+- **Used for**: the dev-only scripts `scripts/compare-pubchem.ts` and
+  `scripts/null-disputed-values.ts`, as a discrepancy detector. No PubChem
+  value is copied into the package data.
+- **Terms**: not reviewed.

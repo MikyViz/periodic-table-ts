@@ -1,37 +1,38 @@
 /**
  * Raw per-element source data for the build pipeline.
  *
- * Provenance (see `sources.ts` for full attribution/license text):
- * - `atomicMass`: CIAAW/IUPAC standard atomic weights (public domain). See
+ * Provenance (see `sources.ts` for attribution text and the README "Data
+ * status" table for what has been checked):
+ * - `atomicMass`: CIAAW/IUPAC standard atomic weights. See
  *   `AtomicMassKind` in src/types.ts for what `kind` means.
- * - `nobleGasCore` / `valenceConfig`: NIST ASD ground-level configurations
- *   (public domain). Configurations for Z >= 104 are theoretical
+ * - `nobleGasCore` / `valenceConfig`: NIST ground-level configurations
+ *   (compared against NIST SRD 111 in tests/nist.test.ts; licence terms
+ *   under review). Configurations for Z >= 104 are theoretical
  *   (relativistic calculations), not direct measurements.
- * - Everything else (radii, electronegativity, ionization energies beyond
- *   the first, electron affinity, melting/boiling point, density, oxidation
- *   states, colors, discovery metadata, appearance/summary): standard
- *   reference-literature values, NOT copied from Wikipedia or any other
- *   CC BY-SA text. See the `REFERENCE_COMPILATION_SOURCE` TODO in
- *   `sources.ts` — verify precision against primary sources before relying
- *   on these for anything beyond general reference use.
+ * - `atomicRadius` and `vdwRadius` are withheld: the old values are kept in
+ *   comments, and both fields are `null` in the generated data.
+ * - Everything else (electronegativity, ionization energies beyond the
+ *   first, electron affinity, melting/boiling point, density, oxidation
+ *   states, colors, discovery metadata, appearance/summary): the repo does
+ *   not document a specific source for these values, and they have not been
+ *   verified against primary sources except where the README "Data status"
+ *   table says otherwise. See the `REFERENCE_COMPILATION_SOURCE` TODO in
+ *   `sources.ts`.
  *
- * TODO(maintainer): for Z=104-118 (Rf..Og), thermophysical/chemical
- * properties are largely unmeasured and are omitted here (generate.ts
- * coerces the omission to `null`); `category` is `'unknown'` for Z >= 110,
- * and 9 elements (Ds, Rg, Cn, Nh, Fl, Mc, Lv, Ts, Og) have no `cpkColor`/
- * `jmolColor` at all (also `null`) since no confirmed Jmol/CPK hex value
- * could be verified for them.
+ * Note: for Z=104-118 (Rf..Og), thermophysical/chemical properties are
+ * largely unmeasured and are omitted here (generate.ts coerces the omission
+ * to `null`); `category` is `'unknown'` for Z >= 110, and 9 elements (Ds, Rg,
+ * Cn, Nh, Fl, Mc, Lv, Ts, Og) have no `cpkColor`/`jmolColor` (also `null`)
+ * because no confirmed Jmol/CPK hex value could be verified for them.
  *
- * TODO(maintainer): `names.he` (Hebrew) is a best-effort transliteration,
- * especially for lanthanides/actinides/superheavy elements — verify against
- * an authoritative Hebrew-language source before production use.
+ * Note: `names.he` (Hebrew) is a best-effort transliteration, especially for
+ * lanthanides/actinides/superheavy elements. It has not been checked against
+ * the terms database of the Academy of the Hebrew Language. 29 of the 118
+ * names differ from at least one of two public lists (science.co.il and the
+ * Hebrew Wikipedia periodic table), mostly in spelling and transliteration.
  * `latinName` is only set for the ~11 elements with a classical Latin
  * symbol etymology (Na, K, Fe, Cu, Ag, Sn, Sb, W, Au, Hg, Pb); it is left
  * unset (not a placeholder) for the rest.
- *
- * See the chat history for this session for the full list of specific
- * low-confidence values that were removed (nulled) rather than kept as
- * invented-looking numbers during the Phase 2 hardening pass.
  */
 
 import { ie, names, states, type RawElementInput } from './raw-types.js';
@@ -49,9 +50,9 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     category: 'reactive-nonmetal',
     valenceConfig: '1s1',
     electronegativityPauling: 2.2,
-    atomicRadius: 53,
+    // atomicRadius withheld (was 53): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 31,
-    vdwRadius: 120,
+    // vdwRadius withheld (was 120): the source scale was mixed across elements and not checked against a primary table
     ionizationEnergies: ie(1312.0),
     electronAffinity: 72.8,
     oxidationStates: states([1, -1]),
@@ -77,9 +78,9 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     block: 's',
     category: 'noble-gas',
     valenceConfig: '1s2',
-    atomicRadius: 31,
+    // atomicRadius withheld (was 31): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 28,
-    vdwRadius: 140,
+    // vdwRadius withheld (was 140): the source scale was mixed across elements and not checked against a primary table
     ionizationEnergies: ie(2372.3),
     oxidationStates: states([]),
     standardState: 'gas',
@@ -106,9 +107,9 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'He',
     valenceConfig: '2s1',
     electronegativityPauling: 0.98,
-    atomicRadius: 152,
+    // atomicRadius withheld (was 152): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 128,
-    vdwRadius: 182,
+    // vdwRadius withheld (was 182): the source scale was mixed across elements and not checked against a primary table
     ionizationEnergies: ie(520.2),
     electronAffinity: 59.6,
     oxidationStates: states([1]),
@@ -135,9 +136,9 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'He',
     valenceConfig: '2s2',
     electronegativityPauling: 1.57,
-    atomicRadius: 112,
+    // atomicRadius withheld (was 112): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 96,
-    vdwRadius: 153,
+    // vdwRadius withheld (was 153): the source scale was mixed across elements and not checked against a primary table
     ionizationEnergies: ie(899.5),
     oxidationStates: states([2]),
     standardState: 'solid',
@@ -162,9 +163,9 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'He',
     valenceConfig: '2s2 2p1',
     electronegativityPauling: 2.04,
-    atomicRadius: 85,
+    // atomicRadius withheld (was 85): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 84,
-    vdwRadius: 192,
+    // vdwRadius withheld (was 192): the source scale was mixed across elements and not checked against a primary table
     ionizationEnergies: ie(800.6),
     electronAffinity: 26.7,
     oxidationStates: states([3]),
@@ -190,9 +191,9 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'He',
     valenceConfig: '2s2 2p2',
     electronegativityPauling: 2.55,
-    atomicRadius: 70,
+    // atomicRadius withheld (was 70): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 76,
-    vdwRadius: 170,
+    // vdwRadius withheld (was 170): the source scale was mixed across elements and not checked against a primary table
     ionizationEnergies: ie(1086.5),
     electronAffinity: 121.8,
     oxidationStates: states([4, -4, 2]),
@@ -217,9 +218,9 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'He',
     valenceConfig: '2s2 2p3',
     electronegativityPauling: 3.04,
-    atomicRadius: 65,
+    // atomicRadius withheld (was 65): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 71,
-    vdwRadius: 155,
+    // vdwRadius withheld (was 155): the source scale was mixed across elements and not checked against a primary table
     ionizationEnergies: ie(1402.3),
     oxidationStates: states([-3, 5, 3]),
     standardState: 'gas',
@@ -245,9 +246,9 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'He',
     valenceConfig: '2s2 2p4',
     electronegativityPauling: 3.44,
-    atomicRadius: 60,
+    // atomicRadius withheld (was 60): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 66,
-    vdwRadius: 152,
+    // vdwRadius withheld (was 152): the source scale was mixed across elements and not checked against a primary table
     ionizationEnergies: ie(1313.9),
     electronAffinity: 141.0,
     oxidationStates: states([-2], [-1, 2]),
@@ -274,9 +275,9 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'He',
     valenceConfig: '2s2 2p5',
     electronegativityPauling: 3.98,
-    atomicRadius: 50,
+    // atomicRadius withheld (was 50): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 57,
-    vdwRadius: 147,
+    // vdwRadius withheld (was 147): the source scale was mixed across elements and not checked against a primary table
     ionizationEnergies: ie(1681.0),
     electronAffinity: 328.0,
     oxidationStates: states([-1]),
@@ -302,9 +303,9 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     category: 'noble-gas',
     nobleGasCore: 'He',
     valenceConfig: '2s2 2p6',
-    atomicRadius: 38,
+    // atomicRadius withheld (was 38): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 58,
-    vdwRadius: 154,
+    // vdwRadius withheld (was 154): the source scale was mixed across elements and not checked against a primary table
     ionizationEnergies: ie(2080.7),
     oxidationStates: states([]),
     standardState: 'gas',
@@ -333,9 +334,9 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Ne',
     valenceConfig: '3s1',
     electronegativityPauling: 0.93,
-    atomicRadius: 186,
+    // atomicRadius withheld (was 186): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 166,
-    vdwRadius: 227,
+    // vdwRadius withheld (was 227): the source scale was mixed across elements and not checked against a primary table
     ionizationEnergies: ie(495.8),
     electronAffinity: 52.8,
     oxidationStates: states([1]),
@@ -361,9 +362,9 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Ne',
     valenceConfig: '3s2',
     electronegativityPauling: 1.31,
-    atomicRadius: 160,
+    // atomicRadius withheld (was 160): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 141,
-    vdwRadius: 173,
+    // vdwRadius withheld (was 173): the source scale was mixed across elements and not checked against a primary table
     ionizationEnergies: ie(737.7),
     oxidationStates: states([2]),
     standardState: 'solid',
@@ -388,9 +389,9 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Ne',
     valenceConfig: '3s2 3p1',
     electronegativityPauling: 1.61,
-    atomicRadius: 143,
+    // atomicRadius withheld (was 143): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 121,
-    vdwRadius: 184,
+    // vdwRadius withheld (was 184): the source scale was mixed across elements and not checked against a primary table
     ionizationEnergies: ie(577.5),
     electronAffinity: 41.8,
     oxidationStates: states([3]),
@@ -416,13 +417,8 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Ne',
     valenceConfig: '3s2 3p2',
     electronegativityPauling: 1.9,
-    // TODO(maintainer): atomicRadius was 111 pm, identical to covalentRadius —
-    // suspected transcription error (Slater's empirical atomicRadius and
-    // Cordero et al.'s covalentRadius are different scales and should not
-    // coincide exactly); nulled until a correct, independently-sourced
-    // atomicRadius is found.
     covalentRadius: 111,
-    vdwRadius: 210,
+    // vdwRadius withheld (was 210): the source scale was mixed across elements and not checked against a primary table
     ionizationEnergies: ie(786.5),
     electronAffinity: 134.1,
     oxidationStates: states([4, -4]),
@@ -450,12 +446,8 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Ne',
     valenceConfig: '3s2 3p3',
     electronegativityPauling: 2.19,
-    // TODO(maintainer): atomicRadius was 107 pm, identical to covalentRadius —
-    // suspected transcription error (different physical scales should not
-    // coincide exactly); nulled until a correct, independently-sourced
-    // atomicRadius is found.
     covalentRadius: 107,
-    vdwRadius: 180,
+    // vdwRadius withheld (was 180): the source scale was mixed across elements and not checked against a primary table
     ionizationEnergies: ie(1011.8),
     electronAffinity: 72.0,
     oxidationStates: states([5, 3, -3]),
@@ -481,12 +473,8 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Ne',
     valenceConfig: '3s2 3p4',
     electronegativityPauling: 2.58,
-    // TODO(maintainer): atomicRadius was 105 pm, identical to covalentRadius —
-    // suspected transcription error (different physical scales should not
-    // coincide exactly); nulled until a correct, independently-sourced
-    // atomicRadius is found.
     covalentRadius: 105,
-    vdwRadius: 180,
+    // vdwRadius withheld (was 180): the source scale was mixed across elements and not checked against a primary table
     ionizationEnergies: ie(999.6),
     electronAffinity: 200.0,
     oxidationStates: states([-2, 6, 4]),
@@ -510,12 +498,8 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Ne',
     valenceConfig: '3s2 3p5',
     electronegativityPauling: 3.16,
-    // TODO(maintainer): atomicRadius was 102 pm, identical to covalentRadius —
-    // suspected transcription error (different physical scales should not
-    // coincide exactly); nulled until a correct, independently-sourced
-    // atomicRadius is found.
     covalentRadius: 102,
-    vdwRadius: 175,
+    // vdwRadius withheld (was 175): the source scale was mixed across elements and not checked against a primary table
     ionizationEnergies: ie(1251.2),
     electronAffinity: 349.0,
     oxidationStates: states([-1], [1, 3, 5, 7]),
@@ -540,9 +524,9 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     category: 'noble-gas',
     nobleGasCore: 'Ne',
     valenceConfig: '3s2 3p6',
-    atomicRadius: 71,
+    // atomicRadius withheld (was 71): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 106,
-    vdwRadius: 188,
+    // vdwRadius withheld (was 188): the source scale was mixed across elements and not checked against a primary table
     ionizationEnergies: ie(1520.6),
     oxidationStates: states([]),
     standardState: 'gas',
@@ -570,9 +554,9 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Ar',
     valenceConfig: '4s1',
     electronegativityPauling: 0.82,
-    atomicRadius: 227,
+    // atomicRadius withheld (was 227): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 203,
-    vdwRadius: 275,
+    // vdwRadius withheld (was 275): the source scale was mixed across elements and not checked against a primary table
     ionizationEnergies: ie(418.8),
     electronAffinity: 48.4,
     oxidationStates: states([1]),
@@ -598,9 +582,9 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Ar',
     valenceConfig: '4s2',
     electronegativityPauling: 1.0,
-    atomicRadius: 197,
+    // atomicRadius withheld (was 197): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 176,
-    vdwRadius: 231,
+    // vdwRadius withheld (was 231): the source scale was mixed across elements and not checked against a primary table
     ionizationEnergies: ie(589.8),
     electronAffinity: 2.37,
     oxidationStates: states([2]),
@@ -626,7 +610,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Ar',
     valenceConfig: '3d1 4s2',
     electronegativityPauling: 1.36,
-    atomicRadius: 162,
+    // atomicRadius withheld (was 162): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 170,
     ionizationEnergies: ie(633.1),
     electronAffinity: 18.1,
@@ -653,7 +637,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Ar',
     valenceConfig: '3d2 4s2',
     electronegativityPauling: 1.54,
-    atomicRadius: 147,
+    // atomicRadius withheld (was 147): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 160,
     ionizationEnergies: ie(658.8),
     electronAffinity: 7.6,
@@ -680,7 +664,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Ar',
     valenceConfig: '3d3 4s2',
     electronegativityPauling: 1.63,
-    atomicRadius: 134,
+    // atomicRadius withheld (was 134): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 153,
     ionizationEnergies: ie(650.9),
     electronAffinity: 50.6,
@@ -707,7 +691,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Ar',
     valenceConfig: '3d5 4s1',
     electronegativityPauling: 1.66,
-    atomicRadius: 128,
+    // atomicRadius withheld (was 128): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 139,
     ionizationEnergies: ie(652.9),
     electronAffinity: 64.3,
@@ -734,7 +718,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Ar',
     valenceConfig: '3d5 4s2',
     electronegativityPauling: 1.55,
-    atomicRadius: 127,
+    // atomicRadius withheld (was 127): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 139,
     ionizationEnergies: ie(717.3),
     oxidationStates: states([2, 4, 7], [3]),
@@ -761,7 +745,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Ar',
     valenceConfig: '3d6 4s2',
     electronegativityPauling: 1.83,
-    atomicRadius: 126,
+    // atomicRadius withheld (was 126): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 132,
     ionizationEnergies: ie(762.5),
     electronAffinity: 15.7,
@@ -788,7 +772,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Ar',
     valenceConfig: '3d7 4s2',
     electronegativityPauling: 1.88,
-    atomicRadius: 125,
+    // atomicRadius withheld (was 125): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 126,
     ionizationEnergies: ie(760.4),
     electronAffinity: 63.7,
@@ -815,10 +799,6 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Ar',
     valenceConfig: '3d8 4s2',
     electronegativityPauling: 1.91,
-    // TODO(maintainer): atomicRadius was 124 pm, identical to covalentRadius —
-    // suspected transcription error (different physical scales should not
-    // coincide exactly); nulled until a correct, independently-sourced
-    // atomicRadius is found.
     covalentRadius: 124,
     ionizationEnergies: ie(737.1),
     electronAffinity: 112.0,
@@ -846,7 +826,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Ar',
     valenceConfig: '3d10 4s1',
     electronegativityPauling: 1.9,
-    atomicRadius: 128,
+    // atomicRadius withheld (was 128): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 132,
     ionizationEnergies: ie(745.5),
     electronAffinity: 118.4,
@@ -872,7 +852,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Ar',
     valenceConfig: '3d10 4s2',
     electronegativityPauling: 1.65,
-    atomicRadius: 134,
+    // atomicRadius withheld (was 134): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 122,
     ionizationEnergies: ie(906.4),
     oxidationStates: states([2]),
@@ -898,12 +878,8 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Ar',
     valenceConfig: '3d10 4s2 4p1',
     electronegativityPauling: 1.81,
-    // TODO(maintainer): atomicRadius was 122 pm, identical to covalentRadius —
-    // suspected transcription error (different physical scales should not
-    // coincide exactly); nulled until a correct, independently-sourced
-    // atomicRadius is found.
     covalentRadius: 122,
-    vdwRadius: 187,
+    // vdwRadius withheld (was 187): the source scale was mixed across elements and not checked against a primary table
     ionizationEnergies: ie(578.8),
     electronAffinity: 28.9,
     oxidationStates: states([3]),
@@ -929,11 +905,13 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Ar',
     valenceConfig: '3d10 4s2 4p2',
     electronegativityPauling: 2.01,
-    atomicRadius: 122,
+    // atomicRadius withheld (was 122): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 120,
-    vdwRadius: 211,
+    // vdwRadius withheld (was 211): the source scale was mixed across elements and not checked against a primary table
     ionizationEnergies: ie(762.2),
-    // was 119.0; sources disagree by >5% (see data/VERIFICATION_TODO.md)
+    // electronAffinity: Andersen, Haugen, Hotop, J. Phys. Chem. Ref. Data 28,
+    // 1511 (1999), Table 3: 1.232 712(15) eV -> 118.9 kJ/mol (x 96.48533212).
+    electronAffinity: 118.9,
     oxidationStates: states([4], [2]),
     standardState: 'solid',
     meltingPoint: 1211.4,
@@ -957,22 +935,16 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Ar',
     valenceConfig: '3d10 4s2 4p3',
     electronegativityPauling: 2.18,
-    // TODO(maintainer): atomicRadius was 119 pm, identical to covalentRadius —
-    // suspected transcription error (different physical scales should not
-    // coincide exactly); nulled until a correct, independently-sourced
-    // atomicRadius is found.
     covalentRadius: 119,
-    vdwRadius: 185,
+    // vdwRadius withheld (was 185): the source scale was mixed across elements and not checked against a primary table
     ionizationEnergies: ie(944.5),
     electronAffinity: 78.2,
     oxidationStates: states([3, 5], [-3]),
     standardState: 'solid',
-    // TODO(maintainer): As sublimates at 1 atm rather than melting — it has no
-    // liquid phase at 1 atm (its triple point is at ~3.63 MPa, far above 1
-    // atm). Old values nulled: meltingPoint=1090 (that pressurized triple
-    // point, not a 1-atm melting point), boilingPoint=887 (actually its 1-atm
-    // sublimation point, not a true boiling point above a liquid). Decide
-    // whether to add a `sublimationPoint` field for elements like this.
+    // As sublimates at 1 atm rather than melting, so meltingPoint and boilingPoint
+    // are null. Old values removed: meltingPoint=1090 (the pressurized triple point,
+    // not a 1-atm melting point) and boilingPoint=887 (the 1-atm sublimation point,
+    // not a true boiling point). This release has no `sublimationPoint` field.
     density: 5.776,
     discoveredYear: 1250,
     discoveredBy: 'Albertus Magnus',
@@ -992,12 +964,8 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Ar',
     valenceConfig: '3d10 4s2 4p4',
     electronegativityPauling: 2.55,
-    // TODO(maintainer): atomicRadius was 120 pm, identical to covalentRadius —
-    // suspected transcription error (different physical scales should not
-    // coincide exactly); nulled until a correct, independently-sourced
-    // atomicRadius is found.
     covalentRadius: 120,
-    vdwRadius: 190,
+    // vdwRadius withheld (was 190): the source scale was mixed across elements and not checked against a primary table
     ionizationEnergies: ie(941.0),
     electronAffinity: 195.0,
     oxidationStates: states([-2, 4, 6]),
@@ -1023,12 +991,8 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Ar',
     valenceConfig: '3d10 4s2 4p5',
     electronegativityPauling: 2.96,
-    // TODO(maintainer): atomicRadius was 120 pm, identical to covalentRadius —
-    // suspected transcription error (different physical scales should not
-    // coincide exactly); nulled until a correct, independently-sourced
-    // atomicRadius is found.
     covalentRadius: 120,
-    vdwRadius: 185,
+    // vdwRadius withheld (was 185): the source scale was mixed across elements and not checked against a primary table
     ionizationEnergies: ie(1139.9),
     electronAffinity: 324.6,
     oxidationStates: states([-1], [1, 5]),
@@ -1054,9 +1018,9 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     category: 'noble-gas',
     nobleGasCore: 'Ar',
     valenceConfig: '3d10 4s2 4p6',
-    atomicRadius: 88,
+    // atomicRadius withheld (was 88): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 116,
-    vdwRadius: 202,
+    // vdwRadius withheld (was 202): the source scale was mixed across elements and not checked against a primary table
     ionizationEnergies: ie(1350.8),
     oxidationStates: states([], [2]),
     standardState: 'gas',
@@ -1083,9 +1047,9 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Kr',
     valenceConfig: '5s1',
     electronegativityPauling: 0.82,
-    atomicRadius: 248,
+    // atomicRadius withheld (was 248): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 220,
-    vdwRadius: 303,
+    // vdwRadius withheld (was 303): the source scale was mixed across elements and not checked against a primary table
     ionizationEnergies: ie(403.0),
     electronAffinity: 46.9,
     oxidationStates: states([1]),
@@ -1111,9 +1075,9 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Kr',
     valenceConfig: '5s2',
     electronegativityPauling: 0.95,
-    atomicRadius: 215,
+    // atomicRadius withheld (was 215): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 195,
-    vdwRadius: 249,
+    // vdwRadius withheld (was 249): the source scale was mixed across elements and not checked against a primary table
     ionizationEnergies: ie(549.5),
     electronAffinity: 5.03,
     oxidationStates: states([2]),
@@ -1139,7 +1103,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Kr',
     valenceConfig: '4d1 5s2',
     electronegativityPauling: 1.22,
-    atomicRadius: 180,
+    // atomicRadius withheld (was 180): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 190,
     ionizationEnergies: ie(600.0),
     electronAffinity: 29.6,
@@ -1166,7 +1130,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Kr',
     valenceConfig: '4d2 5s2',
     electronegativityPauling: 1.33,
-    atomicRadius: 160,
+    // atomicRadius withheld (was 160): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 175,
     ionizationEnergies: ie(640.1),
     electronAffinity: 41.1,
@@ -1193,7 +1157,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Kr',
     valenceConfig: '4d4 5s1',
     electronegativityPauling: 1.6,
-    atomicRadius: 146,
+    // atomicRadius withheld (was 146): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 164,
     ionizationEnergies: ie(652.1),
     electronAffinity: 86.1,
@@ -1220,7 +1184,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Kr',
     valenceConfig: '4d5 5s1',
     electronegativityPauling: 2.16,
-    atomicRadius: 139,
+    // atomicRadius withheld (was 139): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 154,
     ionizationEnergies: ie(684.3),
     electronAffinity: 71.9,
@@ -1247,7 +1211,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Kr',
     valenceConfig: '4d5 5s2',
     electronegativityPauling: 1.9,
-    atomicRadius: 136,
+    // atomicRadius withheld (was 136): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 147,
     ionizationEnergies: ie(686.9),
     oxidationStates: states([7]),
@@ -1274,7 +1238,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Kr',
     valenceConfig: '4d7 5s1',
     electronegativityPauling: 2.2,
-    atomicRadius: 134,
+    // atomicRadius withheld (was 134): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 146,
     ionizationEnergies: ie(710.2),
     electronAffinity: 101.3,
@@ -1301,7 +1265,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Kr',
     valenceConfig: '4d8 5s1',
     electronegativityPauling: 2.28,
-    atomicRadius: 134,
+    // atomicRadius withheld (was 134): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 142,
     ionizationEnergies: ie(719.7),
     electronAffinity: 110.3,
@@ -1328,7 +1292,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Kr',
     valenceConfig: '4d10',
     electronegativityPauling: 2.2,
-    atomicRadius: 137,
+    // atomicRadius withheld (was 137): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 139,
     ionizationEnergies: ie(804.4),
     electronAffinity: 53.7,
@@ -1358,7 +1322,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Kr',
     valenceConfig: '4d10 5s1',
     electronegativityPauling: 1.93,
-    atomicRadius: 144,
+    // atomicRadius withheld (was 144): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 145,
     ionizationEnergies: ie(731.0),
     electronAffinity: 125.6,
@@ -1385,7 +1349,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Kr',
     valenceConfig: '4d10 5s2',
     electronegativityPauling: 1.69,
-    atomicRadius: 151,
+    // atomicRadius withheld (was 151): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 144,
     ionizationEnergies: ie(867.8),
     oxidationStates: states([2]),
@@ -1411,9 +1375,9 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Kr',
     valenceConfig: '4d10 5s2 5p1',
     electronegativityPauling: 1.78,
-    atomicRadius: 167,
+    // atomicRadius withheld (was 167): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 142,
-    vdwRadius: 193,
+    // vdwRadius withheld (was 193): the source scale was mixed across elements and not checked against a primary table
     ionizationEnergies: ie(558.3),
     electronAffinity: 28.9,
     oxidationStates: states([3]),
@@ -1440,11 +1404,13 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Kr',
     valenceConfig: '4d10 5s2 5p2',
     electronegativityPauling: 1.96,
-    atomicRadius: 140,
+    // atomicRadius withheld (was 140): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 139,
-    vdwRadius: 217,
+    // vdwRadius withheld (was 217): the source scale was mixed across elements and not checked against a primary table
     ionizationEnergies: ie(708.6),
-    // was 107.3; sources disagree by >5% (see data/VERIFICATION_TODO.md)
+    // electronAffinity: Andersen, Haugen, Hotop, J. Phys. Chem. Ref. Data 28,
+    // 1511 (1999), Table 3: 1.112 066(15) eV -> 107.3 kJ/mol (x 96.48533212).
+    electronAffinity: 107.3,
     oxidationStates: states([4, 2]),
     standardState: 'solid',
     meltingPoint: 505.08,
@@ -1467,9 +1433,9 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Kr',
     valenceConfig: '4d10 5s2 5p3',
     electronegativityPauling: 2.05,
-    atomicRadius: 140,
+    // atomicRadius withheld (was 140): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 139,
-    vdwRadius: 206,
+    // vdwRadius withheld (was 206): the source scale was mixed across elements and not checked against a primary table
     ionizationEnergies: ie(830.6),
     electronAffinity: 103.2,
     oxidationStates: states([3, 5], [-3]),
@@ -1493,9 +1459,9 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Kr',
     valenceConfig: '4d10 5s2 5p4',
     electronegativityPauling: 2.1,
-    atomicRadius: 140,
+    // atomicRadius withheld (was 140): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 138,
-    vdwRadius: 206,
+    // vdwRadius withheld (was 206): the source scale was mixed across elements and not checked against a primary table
     ionizationEnergies: ie(869.3),
     electronAffinity: 190.2,
     oxidationStates: states([-2, 4, 6]),
@@ -1521,9 +1487,9 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Kr',
     valenceConfig: '4d10 5s2 5p5',
     electronegativityPauling: 2.66,
-    atomicRadius: 140,
+    // atomicRadius withheld (was 140): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 139,
-    vdwRadius: 198,
+    // vdwRadius withheld (was 198): the source scale was mixed across elements and not checked against a primary table
     ionizationEnergies: ie(1008.4),
     electronAffinity: 295.2,
     oxidationStates: states([-1], [1, 5, 7]),
@@ -1548,9 +1514,9 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     category: 'noble-gas',
     nobleGasCore: 'Kr',
     valenceConfig: '4d10 5s2 5p6',
-    atomicRadius: 108,
+    // atomicRadius withheld (was 108): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 140,
-    vdwRadius: 216,
+    // vdwRadius withheld (was 216): the source scale was mixed across elements and not checked against a primary table
     ionizationEnergies: ie(1170.4),
     oxidationStates: states([], [2, 4, 6]),
     standardState: 'gas',
@@ -1577,9 +1543,9 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Xe',
     valenceConfig: '6s1',
     electronegativityPauling: 0.79,
-    atomicRadius: 265,
+    // atomicRadius withheld (was 265): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 244,
-    vdwRadius: 343,
+    // vdwRadius withheld (was 343): the source scale was mixed across elements and not checked against a primary table
     ionizationEnergies: ie(375.7),
     electronAffinity: 45.5,
     oxidationStates: states([1]),
@@ -1605,9 +1571,9 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Xe',
     valenceConfig: '6s2',
     electronegativityPauling: 0.89,
-    atomicRadius: 222,
+    // atomicRadius withheld (was 222): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 215,
-    vdwRadius: 268,
+    // vdwRadius withheld (was 268): the source scale was mixed across elements and not checked against a primary table
     ionizationEnergies: ie(502.9),
     electronAffinity: 13.95,
     oxidationStates: states([2]),
@@ -1632,7 +1598,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Xe',
     valenceConfig: '5d1 6s2',
     electronegativityPauling: 1.1,
-    atomicRadius: 187,
+    // atomicRadius withheld (was 187): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 207,
     ionizationEnergies: ie(538.1),
     electronAffinity: 48.0,
@@ -1658,7 +1624,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Xe',
     valenceConfig: '4f1 5d1 6s2',
     electronegativityPauling: 1.12,
-    atomicRadius: 182,
+    // atomicRadius withheld (was 182): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 204,
     ionizationEnergies: ie(534.4),
     oxidationStates: states([3, 4]),
@@ -1683,7 +1649,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Xe',
     valenceConfig: '4f3 6s2',
     electronegativityPauling: 1.13,
-    atomicRadius: 182,
+    // atomicRadius withheld (was 182): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 203,
     ionizationEnergies: ie(527.8),
     oxidationStates: states([3]),
@@ -1709,7 +1675,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Xe',
     valenceConfig: '4f4 6s2',
     electronegativityPauling: 1.14,
-    atomicRadius: 182,
+    // atomicRadius withheld (was 182): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 201,
     ionizationEnergies: ie(533.1),
     oxidationStates: states([3]),
@@ -1734,7 +1700,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Xe',
     valenceConfig: '4f5 6s2',
     electronegativityPauling: 1.13,
-    atomicRadius: 181,
+    // atomicRadius withheld (was 181): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 199,
     ionizationEnergies: ie(538.6),
     oxidationStates: states([3]),
@@ -1759,7 +1725,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Xe',
     valenceConfig: '4f6 6s2',
     electronegativityPauling: 1.17,
-    atomicRadius: 180,
+    // atomicRadius withheld (was 180): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 198,
     ionizationEnergies: ie(544.5),
     oxidationStates: states([3], [2]),
@@ -1783,7 +1749,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     category: 'lanthanide',
     nobleGasCore: 'Xe',
     valenceConfig: '4f7 6s2',
-    atomicRadius: 204,
+    // atomicRadius withheld (was 204): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 198,
     ionizationEnergies: ie(547.1),
     oxidationStates: states([3], [2]),
@@ -1808,7 +1774,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Xe',
     valenceConfig: '4f7 5d1 6s2',
     electronegativityPauling: 1.2,
-    atomicRadius: 180,
+    // atomicRadius withheld (was 180): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 196,
     ionizationEnergies: ie(593.4),
     oxidationStates: states([3]),
@@ -1832,7 +1798,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     category: 'lanthanide',
     nobleGasCore: 'Xe',
     valenceConfig: '4f9 6s2',
-    atomicRadius: 178,
+    // atomicRadius withheld (was 178): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 194,
     ionizationEnergies: ie(565.8),
     oxidationStates: states([3]),
@@ -1857,7 +1823,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Xe',
     valenceConfig: '4f10 6s2',
     electronegativityPauling: 1.22,
-    atomicRadius: 177,
+    // atomicRadius withheld (was 177): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 192,
     ionizationEnergies: ie(573.0),
     oxidationStates: states([3]),
@@ -1882,7 +1848,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Xe',
     valenceConfig: '4f11 6s2',
     electronegativityPauling: 1.23,
-    atomicRadius: 176.6,
+    // atomicRadius withheld (was 176.6): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 192,
     ionizationEnergies: ie(581.0),
     oxidationStates: states([3]),
@@ -1907,7 +1873,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Xe',
     valenceConfig: '4f12 6s2',
     electronegativityPauling: 1.24,
-    atomicRadius: 175.7,
+    // atomicRadius withheld (was 175.7): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 189,
     ionizationEnergies: ie(589.3),
     oxidationStates: states([3]),
@@ -1932,7 +1898,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Xe',
     valenceConfig: '4f13 6s2',
     electronegativityPauling: 1.25,
-    atomicRadius: 174.6,
+    // atomicRadius withheld (was 174.6): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 190,
     ionizationEnergies: ie(596.7),
     oxidationStates: states([3], [2]),
@@ -1956,7 +1922,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     category: 'lanthanide',
     nobleGasCore: 'Xe',
     valenceConfig: '4f14 6s2',
-    atomicRadius: 194.0,
+    // atomicRadius withheld (was 194.0): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 187,
     ionizationEnergies: ie(603.4),
     oxidationStates: states([3], [2]),
@@ -1981,7 +1947,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Xe',
     valenceConfig: '4f14 5d1 6s2',
     electronegativityPauling: 1.27,
-    atomicRadius: 173.4,
+    // atomicRadius withheld (was 173.4): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 187,
     ionizationEnergies: ie(523.5),
     oxidationStates: states([3]),
@@ -2008,7 +1974,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Xe',
     valenceConfig: '4f14 5d2 6s2',
     electronegativityPauling: 1.3,
-    atomicRadius: 159,
+    // atomicRadius withheld (was 159): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 175,
     ionizationEnergies: ie(658.5),
     oxidationStates: states([4]),
@@ -2034,7 +2000,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Xe',
     valenceConfig: '4f14 5d3 6s2',
     electronegativityPauling: 1.5,
-    atomicRadius: 146,
+    // atomicRadius withheld (was 146): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 170,
     ionizationEnergies: ie(728.4),
     electronAffinity: 31.0,
@@ -2062,7 +2028,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Xe',
     valenceConfig: '4f14 5d4 6s2',
     electronegativityPauling: 2.36,
-    atomicRadius: 139,
+    // atomicRadius withheld (was 139): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 162,
     ionizationEnergies: ie(758.8),
     electronAffinity: 78.6,
@@ -2090,7 +2056,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Xe',
     valenceConfig: '4f14 5d5 6s2',
     electronegativityPauling: 1.9,
-    atomicRadius: 137,
+    // atomicRadius withheld (was 137): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 151,
     ionizationEnergies: ie(755.8),
     electronAffinity: 14.5,
@@ -2117,7 +2083,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Xe',
     valenceConfig: '4f14 5d6 6s2',
     electronegativityPauling: 2.2,
-    atomicRadius: 135,
+    // atomicRadius withheld (was 135): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 144,
     ionizationEnergies: ie(814.2),
     electronAffinity: 106.1,
@@ -2145,7 +2111,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Xe',
     valenceConfig: '4f14 5d7 6s2',
     electronegativityPauling: 2.2,
-    atomicRadius: 136,
+    // atomicRadius withheld (was 136): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 141,
     ionizationEnergies: ie(865.2),
     electronAffinity: 151.0,
@@ -2173,7 +2139,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Xe',
     valenceConfig: '4f14 5d9 6s1',
     electronegativityPauling: 2.28,
-    atomicRadius: 139,
+    // atomicRadius withheld (was 139): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 136,
     ionizationEnergies: ie(864.4),
     electronAffinity: 205.3,
@@ -2201,7 +2167,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Xe',
     valenceConfig: '4f14 5d10 6s1',
     electronegativityPauling: 2.54,
-    atomicRadius: 144,
+    // atomicRadius withheld (was 144): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 136,
     ionizationEnergies: ie(890.1),
     electronAffinity: 222.8,
@@ -2228,9 +2194,9 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Xe',
     valenceConfig: '4f14 5d10 6s2',
     electronegativityPauling: 2.0,
-    atomicRadius: 151,
+    // atomicRadius withheld (was 151): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 132,
-    vdwRadius: 223,
+    // vdwRadius withheld (was 223): the source scale was mixed across elements and not checked against a primary table
     ionizationEnergies: ie(1007.1),
     oxidationStates: states([2, 1]),
     standardState: 'liquid',
@@ -2254,9 +2220,9 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Xe',
     valenceConfig: '4f14 5d10 6s2 6p1',
     electronegativityPauling: 1.62,
-    atomicRadius: 170,
+    // atomicRadius withheld (was 170): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 145,
-    vdwRadius: 196,
+    // vdwRadius withheld (was 196): the source scale was mixed across elements and not checked against a primary table
     ionizationEnergies: ie(589.4),
     electronAffinity: 19.2,
     oxidationStates: states([1, 3]),
@@ -2283,9 +2249,9 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Xe',
     valenceConfig: '4f14 5d10 6s2 6p2',
     electronegativityPauling: 2.33,
-    atomicRadius: 175,
+    // atomicRadius withheld (was 175): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 146,
-    vdwRadius: 202,
+    // vdwRadius withheld (was 202): the source scale was mixed across elements and not checked against a primary table
     ionizationEnergies: ie(715.6),
     electronAffinity: 35.1,
     oxidationStates: states([2, 4]),
@@ -2310,9 +2276,9 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     nobleGasCore: 'Xe',
     valenceConfig: '4f14 5d10 6s2 6p3',
     electronegativityPauling: 2.02,
-    atomicRadius: 156,
+    // atomicRadius withheld (was 156): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 148,
-    vdwRadius: 207,
+    // vdwRadius withheld (was 207): the source scale was mixed across elements and not checked against a primary table
     ionizationEnergies: ie(703.0),
     electronAffinity: 91.2,
     oxidationStates: states([3], [5]),
@@ -2387,7 +2353,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     category: 'noble-gas',
     nobleGasCore: 'Xe',
     valenceConfig: '4f14 5d10 6s2 6p6',
-    atomicRadius: 120,
+    // atomicRadius withheld (was 120): no primary-source check yet (Slater 1964 table not verified)
     covalentRadius: 150,
     ionizationEnergies: ie(1037.0),
     oxidationStates: states([]),
@@ -2465,7 +2431,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     ionizationEnergies: ie(519.1),
     oxidationStates: states([3]),
     standardState: 'solid',
-    // was 1500; sources disagree by >5% (see data/VERIFICATION_TODO.md)
+    meltingPoint: 1323, // 1050 °C: RSC periodic table; Merck Index lists 1050 ±50 °C. Earlier 1500 K was an estimate.
     boilingPoint: 3500,
     density: 10.07,
     discoveredYear: 1899,
@@ -2764,14 +2730,13 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     atomicNumber: 103,
     symbol: 'Lr',
     names: names('Lawrencium', 'Лоуренсий', 'לורנציום'),
-    atomicMass: { value: 262, kind: 'longest-lived-isotope' },
+    atomicMass: { value: 266, kind: 'longest-lived-isotope' },
     period: 7,
     block: 'f',
     category: 'actinide',
     nobleGasCore: 'Rn',
-    // TODO(maintainer): ground-state configuration per a 2015 ionization-energy
-    // measurement (Sato et al., Nature) suggests a 7p-like valence electron
-    // (7s2 7p1) rather than the "regular" 6d1 7s2 extrapolation; verify.
+    // Matches the NIST SRD 111 ground-state configuration (checked by
+    // tests/nist.test.ts); the "regular" 6d1 7s2 extrapolation would differ.
     valenceConfig: '5f14 7s2 7p1',
     ionizationEnergies: ie(478.6),
     oxidationStates: states([3]),
@@ -2895,7 +2860,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     atomicNumber: 109,
     symbol: 'Mt',
     names: names('Meitnerium', 'Мейтнерий', 'מייטנריום'),
-    atomicMass: { value: 278, kind: 'longest-lived-isotope' },
+    atomicMass: { value: 277, kind: 'longest-lived-isotope' },
     period: 7,
     group: 9,
     block: 'd',
@@ -2916,7 +2881,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     atomicNumber: 110,
     symbol: 'Ds',
     names: names('Darmstadtium', 'Дармштадтий', 'דרמשטטיום'),
-    atomicMass: { value: 281, kind: 'longest-lived-isotope' },
+    atomicMass: { value: 282, kind: 'longest-lived-isotope' },
     period: 7,
     group: 10,
     block: 'd',
@@ -2993,7 +2958,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     atomicNumber: 114,
     symbol: 'Fl',
     names: names('Flerovium', 'Флеровий', 'פלרוביום'),
-    atomicMass: { value: 289, kind: 'longest-lived-isotope' },
+    atomicMass: { value: 290, kind: 'longest-lived-isotope' },
     period: 7,
     group: 14,
     block: 'p',
@@ -3069,7 +3034,7 @@ export const RAW_ELEMENTS: readonly RawElementInput[] = [
     atomicNumber: 118,
     symbol: 'Og',
     names: names('Oganesson', 'Оганесон', 'אוגנסון'),
-    atomicMass: { value: 294, kind: 'longest-lived-isotope' },
+    atomicMass: { value: 295, kind: 'longest-lived-isotope' },
     period: 7,
     group: 18,
     block: 'p',

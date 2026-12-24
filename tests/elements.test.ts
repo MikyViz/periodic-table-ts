@@ -221,7 +221,7 @@ describe('element data integrity', () => {
       kind: 'longest-lived-isotope',
     });
     expect(byClass.get('Og')?.atomicMass).toMatchObject({
-      value: 294,
+      value: 295,
       kind: 'longest-lived-isotope',
     });
     // U is radioactive but has a published IUPAC standard atomic weight
@@ -272,10 +272,9 @@ describe('element data integrity', () => {
     expect(byClass.get('Ac')?.estimated).toEqual(
       expect.arrayContaining(['boilingPoint', 'density']),
     );
-    // meltingPoint was nulled (>5% PubChem disagreement, see
-    // data/VERIFICATION_TODO.md), so it's no longer a present estimated value.
+    // meltingPoint was an estimate (1500 K), replaced by 1323 K (1050 °C: RSC, Merck Index), so it is no longer flagged as estimated.
     expect(byClass.get('Ac')?.estimated).not.toContain('meltingPoint');
-    expect(byClass.get('Ac')?.meltingPoint).toBeNull();
+    expect(byClass.get('Ac')?.meltingPoint).toBe(1323);
     expect(byClass.get('At')?.estimated).toContain('meltingPoint');
     expect(byClass.get('Fm')?.estimated).toContain('ionizationEnergies');
     expect(byClass.get('Md')?.estimated).toContain('ionizationEnergies');
@@ -283,6 +282,46 @@ describe('element data integrity', () => {
       expect.arrayContaining(['electronConfiguration', 'shells']),
     );
     expect(byClass.get('Fe')?.estimated).toBeUndefined();
+  });
+
+  it('every field listed in `estimated` has a non-null value on that element', () => {
+    for (const el of elements) {
+      for (const field of el.estimated ?? []) {
+        const value = el[field];
+        expect(
+          value,
+          `${el.symbol} (Z=${String(el.atomicNumber)}): \`estimated\` lists "${field}", ` +
+            `but that field is null/undefined`,
+        ).not.toBeNull();
+        expect(value).not.toBeUndefined();
+      }
+    }
+  });
+
+  it('has Ge and Sn electronAffinity restored per Andersen/Haugen/Hotop 1999, Table 3', () => {
+    // T. Andersen, H. K. Haugen, H. Hotop, "Binding Energies in Atomic
+    // Negative Ions: III", J. Phys. Chem. Ref. Data 28, 1511 (1999), Table 3
+    // recommended electron affinities (not PubChem's, which disagree):
+    //   Ge: 1.232 712(15) eV
+    //   Sn: 1.112 066(15) eV
+    const GE_EA_EV = 1.232712;
+    const SN_EA_EV = 1.112066;
+    const EV_TO_KJ_MOL = 96.48533212;
+
+    const byClass = new Map<string, Element>(elements.map((el) => [el.symbol, el]));
+    expect(byClass.get('Ge')?.electronAffinity).toBe(118.9);
+    expect(byClass.get('Sn')?.electronAffinity).toBe(107.3);
+
+    const geDiff = Math.abs((byClass.get('Ge')?.electronAffinity ?? 0) - GE_EA_EV * EV_TO_KJ_MOL);
+    const snDiff = Math.abs((byClass.get('Sn')?.electronAffinity ?? 0) - SN_EA_EV * EV_TO_KJ_MOL);
+    expect(geDiff).toBeLessThanOrEqual(0.1);
+    expect(snDiff).toBeLessThanOrEqual(0.1);
+  });
+
+  it('withholds atomicRadius for every element until the Slater 1964 table is checked', () => {
+    for (const el of elements) {
+      expect(el.atomicRadius, `${el.symbol}: atomicRadius must stay null for now`).toBeNull();
+    }
   });
 
   it('boilingPoint is strictly greater than meltingPoint when both are known', () => {
@@ -304,6 +343,12 @@ describe('element data integrity', () => {
           `${el.symbol}: atomicRadius and covalentRadius should not be equal (${String(el.atomicRadius)})`,
         ).not.toBe(el.covalentRadius);
       }
+    }
+  });
+
+  it('withholds vdwRadius for every element until a single published scale is chosen and checked', () => {
+    for (const el of elements) {
+      expect(el.vdwRadius, `${el.symbol}: vdwRadius must stay null for now`).toBeNull();
     }
   });
 

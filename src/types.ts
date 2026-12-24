@@ -101,8 +101,11 @@ export interface LocalizedNames {
  *   Tl, Pb.
  * - `'longest-lived-isotope'`: the element has no IUPAC standard atomic
  *   weight at all (no stable isotope and no consistent natural abundance);
- *   `value` is the mass number of the longest-lived known isotope, per
- *   common IUPAC bracket-notation convention (e.g. technetium, "[97]").
+ *   `value` is the mass number of the isotope with the longest half-life in
+ *   NUBASE2020 (measured half-lives are preferred over estimated ones). This
+ *   is the rule of this library and may differ from the bracketed mass
+ *   numbers in other periodic tables. For some superheavy elements the
+ *   underlying half-lives have uncertainties above 50%.
  */
 export type AtomicMassKind = 'standard' | 'conventional' | 'longest-lived-isotope';
 
@@ -196,9 +199,9 @@ export interface Element {
   /** Pauling electronegativity (dimensionless); `null` if not assigned/known. */
   electronegativityPauling: number | null;
   /**
-   * Empirical atomic radius, in pm — the Slater-type empirical radius
-   * compiled by J.C. Slater (1964) and widely reproduced in general
-   * chemistry references. `null` if no reliable value exists.
+   * Reserved: always `null` in this release. Empirical atomic radii (Slater,
+   * 1964) are withheld until the values have been checked against the
+   * primary table. Do not rely on this field.
    */
   atomicRadius: number | null;
   /**
@@ -207,10 +210,9 @@ export interface Element {
    */
   covalentRadius: number | null;
   /**
-   * Van der Waals radius, in pm, Bondi-type (1964) as commonly extended by
-   * later compilations (e.g. Mantina et al. 2009; Alvarez 2013). `null` if
-   * unknown — most transition metals, lanthanides/actinides, and
-   * superheavy elements have no well-established value.
+   * Reserved: always `null` in this release. Van der Waals radii are withheld
+   * until a single published scale is chosen and checked against its primary
+   * table. Do not rely on this field.
    */
   vdwRadius: number | null;
   /** Successive ionization energies, in kJ/mol, ordered by `order`. */
@@ -248,12 +250,12 @@ export interface Element {
    * `undefined` (not an empty array) when every populated field on this
    * element is a direct measurement.
    *
-   * TODO(maintainer): for `ionizationEnergies`, this flag is currently set
-   * for every element NIST SRD 111 marks with either a "(" (parenthesized)
-   * or a "[" (bracketed) value, without distinguishing between the two —
-   * read NIST's own legend for what each marker specifically means (do not
-   * guess) and refine this definition/split the flag if the two categories
-   * warrant different handling.
+   * For `ionizationEnergies`, this flag is set for every element whose NIST
+   * value is marked with square brackets (determined by interpolation,
+   * extrapolation or another semi-empirical procedure) or with parentheses
+   * (from an ab-initio calculation, or otherwise not derived from evaluated
+   * experimental data), per the legend in NIST's Atomic Spectra Database help
+   * for ionization energies. The flag does not distinguish between the two.
    */
   estimated?: (keyof Element)[];
 }

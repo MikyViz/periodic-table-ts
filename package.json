@@ -12,7 +12,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/MikyViz/periodicTabel_MooseBro.git"
+    "url": "git+https://github.com/MikyViz/periodic-table-ts.git"
+  },
+  "homepage": "https://github.com/MikyViz/periodic-table-ts#readme",
+  "bugs": {
+    "url": "https://github.com/MikyViz/periodic-table-ts/issues"
   },
   "exports": {
     ".": {
@@ -38,7 +42,8 @@
     "./package.json": "./package.json"
   },
   "files": [
-    "dist"
+    "dist",
+    "THIRD_PARTY_NOTICES.md"
   ],
   "engines": {
     "node": ">=18.18"
@@ -55,6 +60,7 @@
     "format:check": "prettier --check .",
     "typecheck": "tsc --noEmit",
     "check:todos": "tsx scripts/check-todos.ts",
+    "check:generated": "npm run build:data && git diff --exit-code -- src/data/elements.ts",
     "prepublishOnly": "npm run typecheck && npm test && npm run build && npm run check:todos"
   },
   "keywords": [
@@ -79,5 +85,12 @@
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.73.0",
     "vitest": "^5.1.0"
+  },
+  "typesVersions": {
+    "*": {
+      "isotopes": [
+        "./dist/isotopes.d.ts"
+      ]
+    }
   }
 }

@@ -1,9 +1,11 @@
 node_modules/
 dist/
 coverage/
+data/local/
 *.log
 .DS_Store
 Thumbs.db
 .env
 .env.*
 *.tsbuildinfo
+data/raw/pubchem_periodic_table.json

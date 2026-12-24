@@ -86,8 +86,6 @@ function build(): void {
  * Produced by \`npm run build:data\` (scripts/build-data/generate.ts) from
  * scripts/build-data/raw-elements.ts. Edit the raw data and regenerate
  * instead of editing this file directly.
- *
- * Generated at: ${new Date().toISOString()}
  */
 import type { DataSource, Element } from '../types.js';
 

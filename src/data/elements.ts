@@ -4,15 +4,13 @@
  * Produced by `npm run build:data` (scripts/build-data/generate.ts) from
  * scripts/build-data/raw-elements.ts. Edit the raw data and regenerate
  * instead of editing this file directly.
- *
- * Generated at: 2026-12-01T15:11:18.218Z
  */
 import type { DataSource, Element } from '../types.js';
 
 export const ATOMIC_MASS_SOURCE: DataSource = {
   "name": "CIAAW Standard Atomic Weights 2024 table (IUPAC \"Atomic Weights 2021\" report, with gadolinium/lutetium/zirconium revised by CIAAW in 2024) / NIST SP 966",
   "url": "https://ciaaw.org/atomic-weights.htm",
-  "license": "Public domain / IUPAC factual data",
+  "license": "Terms not reviewed (CIAAW / IUPAC)",
   "retrievedAt": "2026-11-17",
   "notes": "See `AtomicMassKind` in src/types.ts for the 'standard' / 'conventional' / 'longest-lived-isotope' distinction. 'conventional' applies to exactly 14 elements (H, Li, B, C, N, O, Mg, Si, S, Cl, Ar, Br, Tl, Pb) with IUPAC interval atomic weights (see each element's `atomicMass.interval`); 'longest-lived-isotope' applies to elements with no IUPAC standard atomic weight at all, where the mass number of the longest-lived known isotope is used by convention. All values fetched directly from the live CIAAW table on 2026-11-17, not from memory. Gd (157.249(2)), Lu (174.966 69(5)), and Zr (91.222(3)) reflect the 2024 CIAAW revision and differ from older (pre-2024) reference tables — re-verified directly against the live CIAAW table on 2026-11-30; no change was needed."
 };
@@ -20,7 +18,7 @@ export const ATOMIC_MASS_SOURCE: DataSource = {
 export const FIRST_IONIZATION_ENERGY_SOURCE: DataSource = {
   "name": "NIST SRD 111 — Ground Levels and Ionization Energies for the Neutral Atoms (2013 survey)",
   "url": "https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html",
-  "license": "Public domain (US government work)",
+  "license": "Terms under review (NIST data)",
   "retrievedAt": "2026-11-17",
   "notes": "Values converted from eV to kJ/mol using 1 eV = 96.48533212 kJ/mol. NIST flags some values as interpolated/estimated (\"(...)\") or theoretical (\"[...]\"); for those elements (Z=1, 59, 91, 100, 101, 104-108: H, Pr, Pa, Fm, Md, Rf, Db, Sg, Bh, Hs) 'ionizationEnergies' is listed in that element's `estimated` array. Covers Z=1-108 only; NIST SRD 111 does not publish values beyond Z=108."
 };
@@ -28,16 +26,16 @@ export const FIRST_IONIZATION_ENERGY_SOURCE: DataSource = {
 export const GROUND_STATE_CONFIG_SOURCE: DataSource = {
   "name": "NIST Atomic Spectra Database — Ground Levels and Ionization Energies",
   "url": "https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html",
-  "license": "Public domain (US government work)",
+  "license": "Terms under review (NIST data)",
   "retrievedAt": "2026-11-17",
   "notes": "Configurations for Z=104-118 are theoretical predictions (relativistic calculations), not direct measurements; flagged per-element where applicable."
 };
 
 export const RADIUS_SCALE_SOURCE: DataSource = {
-  "name": "atomicRadius: Slater empirical atomic radii (J.C. Slater, J. Chem. Phys. 41, 3199, 1964); covalentRadius: single-bond covalent radii (Cordero et al., Dalton Trans., 2832-2838, 2008); vdwRadius: Bondi-type van der Waals radii (A. Bondi, J. Phys. Chem. 68, 441, 1964), extended per Mantina et al. (J. Phys. Chem. A 113, 5806, 2009) and Alvarez (Dalton Trans. 42, 8617, 2013)",
-  "license": "Values reproduced from these peer-reviewed compilations are factual/physical-constant data",
+  "name": "atomicRadius and vdwRadius: withheld (always null in this release, no source checked yet); covalentRadius: single-bond covalent radii (Cordero et al., Dalton Trans., 2832-2838, 2008)",
+  "license": "Not reviewed: the terms of the cited radius compilation have not been checked yet",
   "retrievedAt": "2026-11-17",
-  "notes": "All three are in picometres (pm). `null` means no reliable value exists under that specific scale for that element (common for transition metals/lanthanides/actinides in the vdwRadius case, and for most elements beyond Cf in all three cases). TODO(maintainer): vdwRadius currently mixes scales across elements (Bondi 1964 extended ad hoc by Mantina et al. 2009 and Alvarez 2013, picked element-by-element rather than from one table) and is null for 78 of 118 elements (computed from raw-elements.ts; 59 of those are cases where scripts/compare-pubchem.ts finds PubChem *does* publish a value, i.e. a real data gap, not just a both-sources-unknown case). Pick ONE published table with a year (e.g. \"Alvarez 2013\" or \"Mantina et al. 2009\" alone) and re-derive every value from it before relying on vdwRadius for cross-element comparison."
+  "notes": "atomicRadius and vdwRadius are always null in this release: they are withheld until checked against their primary sources. covalentRadius is in picometres (pm); `null` means no value is available for that element (the source paper covers elements up to Z = 96). covalentRadius status: 28 of 29 values that could be derived from the paper supporting information (bond-length sums and the Mogul comparison) match it within 1 pm; I differs by 1 pm (139 here, 140 in the supporting table, within its stated uncertainty). The full table of the paper was not available, so the remaining values are not verified."
 };
 
 export const DENSITY_CONDITIONS_SOURCE: DataSource = {
@@ -48,10 +46,10 @@ export const DENSITY_CONDITIONS_SOURCE: DataSource = {
 };
 
 export const REFERENCE_COMPILATION_SOURCE: DataSource = {
-  "name": "Standard reference compilation (CRC Handbook of Chemistry and Physics; NIST WebBook)",
-  "license": "Factual/physical-constant data; not copied from any CC BY-SA text",
+  "name": "Reference compilation (specific source not documented)",
+  "license": "Not reviewed: the origin and terms of these values have not been checked",
   "retrievedAt": "2026-11-17",
-  "notes": "TODO(maintainer): verify precision/uncertainty digits for radii, electronegativity, ionization energies beyond the first, electron affinity, melting/boiling point, density, and oxidation states against primary literature before relying on them for publication-grade accuracy. A confidence pass (see chat history) already nulled out the lowest-confidence guesses (flat actinide electronegativity filler, several Bk/Cf/Es thermophysical values, unconfirmed Rf/Db/Sg/Cn ionization energies, and the 9 unconfirmed superheavy-element colors) rather than keep them as invented-looking numbers. meltingPoint/boilingPoint are both reported at 1 atm; `null` means the substance does not melt/boil at 1 atm at all (e.g. helium has no melting point at 1 atm down to 0 K) or sublimates/decomposes instead of following a normal solid->liquid->gas path at 1 atm — see the per-element comment in raw-elements.ts for the specific reason and the removed old value, where applicable."
+  "notes": "Not verified against primary literature: electronegativity, ionization energies beyond the first, electron affinity, melting/boiling point, density, oxidation states, colors, discovery metadata and appearance/summary text. The repo does not document a specific source for these values; check them against primary literature before relying on them for publication-grade accuracy. Exception: Ge and Sn electronAffinity were checked against Andersen, Haugen, Hotop, J. Phys. Chem. Ref. Data 28, 1511 (1999), Table 3. Low-confidence values (flat actinide electronegativity filler, several Bk/Cf/Es thermophysical values, unconfirmed Rf/Db/Sg/Cn ionization energies, the 9 unconfirmed superheavy-element colors) and values that disagreed with PubChem without a settled third source were set to null rather than kept. meltingPoint/boilingPoint are both reported at 1 atm; `null` means the substance does not melt/boil at 1 atm at all (e.g. helium has no melting point at 1 atm down to 0 K) or sublimates/decomposes instead of following a normal solid->liquid->gas path at 1 atm; see the per-element comment in raw-elements.ts for the specific reason and the removed old value, where applicable."
 };
 
 export const ELEMENTS: readonly Element[] = [
@@ -80,9 +78,9 @@ export const ELEMENTS: readonly Element[] = [
       1
     ],
     "electronegativityPauling": 2.2,
-    "atomicRadius": 53,
+    "atomicRadius": null,
     "covalentRadius": 31,
-    "vdwRadius": 120,
+    "vdwRadius": null,
     "ionizationEnergies": [
       {
         "order": 1,
@@ -136,9 +134,9 @@ export const ELEMENTS: readonly Element[] = [
       2
     ],
     "electronegativityPauling": null,
-    "atomicRadius": 31,
+    "atomicRadius": null,
     "covalentRadius": 28,
-    "vdwRadius": 140,
+    "vdwRadius": null,
     "ionizationEnergies": [
       {
         "order": 1,
@@ -184,9 +182,9 @@ export const ELEMENTS: readonly Element[] = [
       1
     ],
     "electronegativityPauling": 0.98,
-    "atomicRadius": 152,
+    "atomicRadius": null,
     "covalentRadius": 128,
-    "vdwRadius": 182,
+    "vdwRadius": null,
     "ionizationEnergies": [
       {
         "order": 1,
@@ -234,9 +232,9 @@ export const ELEMENTS: readonly Element[] = [
       2
     ],
     "electronegativityPauling": 1.57,
-    "atomicRadius": 112,
+    "atomicRadius": null,
     "covalentRadius": 96,
-    "vdwRadius": 153,
+    "vdwRadius": null,
     "ionizationEnergies": [
       {
         "order": 1,
@@ -286,9 +284,9 @@ export const ELEMENTS: readonly Element[] = [
       3
     ],
     "electronegativityPauling": 2.04,
-    "atomicRadius": 85,
+    "atomicRadius": null,
     "covalentRadius": 84,
-    "vdwRadius": 192,
+    "vdwRadius": null,
     "ionizationEnergies": [
       {
         "order": 1,
@@ -338,9 +336,9 @@ export const ELEMENTS: readonly Element[] = [
       4
     ],
     "electronegativityPauling": 2.55,
-    "atomicRadius": 70,
+    "atomicRadius": null,
     "covalentRadius": 76,
-    "vdwRadius": 170,
+    "vdwRadius": null,
     "ionizationEnergies": [
       {
         "order": 1,
@@ -397,9 +395,9 @@ export const ELEMENTS: readonly Element[] = [
       5
     ],
     "electronegativityPauling": 3.04,
-    "atomicRadius": 65,
+    "atomicRadius": null,
     "covalentRadius": 71,
-    "vdwRadius": 155,
+    "vdwRadius": null,
     "ionizationEnergies": [
       {
         "order": 1,
@@ -458,9 +456,9 @@ export const ELEMENTS: readonly Element[] = [
       6
     ],
     "electronegativityPauling": 3.44,
-    "atomicRadius": 60,
+    "atomicRadius": null,
     "covalentRadius": 66,
-    "vdwRadius": 152,
+    "vdwRadius": null,
     "ionizationEnergies": [
       {
         "order": 1,
@@ -516,9 +514,9 @@ export const ELEMENTS: readonly Element[] = [
       7
     ],
     "electronegativityPauling": 3.98,
-    "atomicRadius": 50,
+    "atomicRadius": null,
     "covalentRadius": 57,
-    "vdwRadius": 147,
+    "vdwRadius": null,
     "ionizationEnergies": [
       {
         "order": 1,
@@ -566,9 +564,9 @@ export const ELEMENTS: readonly Element[] = [
       8
     ],
     "electronegativityPauling": null,
-    "atomicRadius": 38,
+    "atomicRadius": null,
     "covalentRadius": 58,
-    "vdwRadius": 154,
+    "vdwRadius": null,
     "ionizationEnergies": [
       {
         "order": 1,
@@ -613,9 +611,9 @@ export const ELEMENTS: readonly Element[] = [
       1
     ],
     "electronegativityPauling": 0.93,
-    "atomicRadius": 186,
+    "atomicRadius": null,
     "covalentRadius": 166,
-    "vdwRadius": 227,
+    "vdwRadius": null,
     "ionizationEnergies": [
       {
         "order": 1,
@@ -666,9 +664,9 @@ export const ELEMENTS: readonly Element[] = [
       2
     ],
     "electronegativityPauling": 1.31,
-    "atomicRadius": 160,
+    "atomicRadius": null,
     "covalentRadius": 141,
-    "vdwRadius": 173,
+    "vdwRadius": null,
     "ionizationEnergies": [
       {
         "order": 1,
@@ -716,9 +714,9 @@ export const ELEMENTS: readonly Element[] = [
       3
     ],
     "electronegativityPauling": 1.61,
-    "atomicRadius": 143,
+    "atomicRadius": null,
     "covalentRadius": 121,
-    "vdwRadius": 184,
+    "vdwRadius": null,
     "ionizationEnergies": [
       {
         "order": 1,
@@ -771,7 +769,7 @@ export const ELEMENTS: readonly Element[] = [
     "electronegativityPauling": 1.9,
     "atomicRadius": null,
     "covalentRadius": 111,
-    "vdwRadius": 210,
+    "vdwRadius": null,
     "ionizationEnergies": [
       {
         "order": 1,
@@ -826,7 +824,7 @@ export const ELEMENTS: readonly Element[] = [
     "electronegativityPauling": 2.19,
     "atomicRadius": null,
     "covalentRadius": 107,
-    "vdwRadius": 180,
+    "vdwRadius": null,
     "ionizationEnergies": [
       {
         "order": 1,
@@ -887,7 +885,7 @@ export const ELEMENTS: readonly Element[] = [
     "electronegativityPauling": 2.58,
     "atomicRadius": null,
     "covalentRadius": 105,
-    "vdwRadius": 180,
+    "vdwRadius": null,
     "ionizationEnergies": [
       {
         "order": 1,
@@ -946,7 +944,7 @@ export const ELEMENTS: readonly Element[] = [
     "electronegativityPauling": 3.16,
     "atomicRadius": null,
     "covalentRadius": 102,
-    "vdwRadius": 175,
+    "vdwRadius": null,
     "ionizationEnergies": [
       {
         "order": 1,
@@ -1013,9 +1011,9 @@ export const ELEMENTS: readonly Element[] = [
       8
     ],
     "electronegativityPauling": null,
-    "atomicRadius": 71,
+    "atomicRadius": null,
     "covalentRadius": 106,
-    "vdwRadius": 188,
+    "vdwRadius": null,
     "ionizationEnergies": [
       {
         "order": 1,
@@ -1060,9 +1058,9 @@ export const ELEMENTS: readonly Element[] = [
       1
     ],
     "electronegativityPauling": 0.82,
-    "atomicRadius": 227,
+    "atomicRadius": null,
     "covalentRadius": 203,
-    "vdwRadius": 275,
+    "vdwRadius": null,
     "ionizationEnergies": [
       {
         "order": 1,
@@ -1111,9 +1109,9 @@ export const ELEMENTS: readonly Element[] = [
       2
     ],
     "electronegativityPauling": 1,
-    "atomicRadius": 197,
+    "atomicRadius": null,
     "covalentRadius": 176,
-    "vdwRadius": 231,
+    "vdwRadius": null,
     "ionizationEnergies": [
       {
         "order": 1,
@@ -1162,7 +1160,7 @@ export const ELEMENTS: readonly Element[] = [
       2
     ],
     "electronegativityPauling": 1.36,
-    "atomicRadius": 162,
+    "atomicRadius": null,
     "covalentRadius": 170,
     "vdwRadius": null,
     "ionizationEnergies": [
@@ -1213,7 +1211,7 @@ export const ELEMENTS: readonly Element[] = [
       2
     ],
     "electronegativityPauling": 1.54,
-    "atomicRadius": 147,
+    "atomicRadius": null,
     "covalentRadius": 160,
     "vdwRadius": null,
     "ionizationEnergies": [
@@ -1272,7 +1270,7 @@ export const ELEMENTS: readonly Element[] = [
       2
     ],
     "electronegativityPauling": 1.63,
-    "atomicRadius": 134,
+    "atomicRadius": null,
     "covalentRadius": 153,
     "vdwRadius": null,
     "ionizationEnergies": [
@@ -1335,7 +1333,7 @@ export const ELEMENTS: readonly Element[] = [
       1
     ],
     "electronegativityPauling": 1.66,
-    "atomicRadius": 128,
+    "atomicRadius": null,
     "covalentRadius": 139,
     "vdwRadius": null,
     "ionizationEnergies": [
@@ -1394,7 +1392,7 @@ export const ELEMENTS: readonly Element[] = [
       2
     ],
     "electronegativityPauling": 1.55,
-    "atomicRadius": 127,
+    "atomicRadius": null,
     "covalentRadius": 139,
     "vdwRadius": null,
     "ionizationEnergies": [
@@ -1458,7 +1456,7 @@ export const ELEMENTS: readonly Element[] = [
       2
     ],
     "electronegativityPauling": 1.83,
-    "atomicRadius": 126,
+    "atomicRadius": null,
     "covalentRadius": 132,
     "vdwRadius": null,
     "ionizationEnergies": [
@@ -1512,7 +1510,7 @@ export const ELEMENTS: readonly Element[] = [
       2
     ],
     "electronegativityPauling": 1.88,
-    "atomicRadius": 125,
+    "atomicRadius": null,
     "covalentRadius": 126,
     "vdwRadius": null,
     "ionizationEnergies": [
@@ -1623,7 +1621,7 @@ export const ELEMENTS: readonly Element[] = [
       1
     ],
     "electronegativityPauling": 1.9,
-    "atomicRadius": 128,
+    "atomicRadius": null,
     "covalentRadius": 132,
     "vdwRadius": null,
     "ionizationEnergies": [
@@ -1677,7 +1675,7 @@ export const ELEMENTS: readonly Element[] = [
       2
     ],
     "electronegativityPauling": 1.65,
-    "atomicRadius": 134,
+    "atomicRadius": null,
     "covalentRadius": 122,
     "vdwRadius": null,
     "ionizationEnergies": [
@@ -1730,7 +1728,7 @@ export const ELEMENTS: readonly Element[] = [
     "electronegativityPauling": 1.81,
     "atomicRadius": null,
     "covalentRadius": 122,
-    "vdwRadius": 187,
+    "vdwRadius": null,
     "ionizationEnergies": [
       {
         "order": 1,
@@ -1779,16 +1777,16 @@ export const ELEMENTS: readonly Element[] = [
       4
     ],
     "electronegativityPauling": 2.01,
-    "atomicRadius": 122,
+    "atomicRadius": null,
     "covalentRadius": 120,
-    "vdwRadius": 211,
+    "vdwRadius": null,
     "ionizationEnergies": [
       {
         "order": 1,
         "value": 762.2
       }
     ],
-    "electronAffinity": null,
+    "electronAffinity": 118.9,
     "oxidationStates": [
       {
         "value": 4,
@@ -1836,7 +1834,7 @@ export const ELEMENTS: readonly Element[] = [
     "electronegativityPauling": 2.18,
     "atomicRadius": null,
     "covalentRadius": 119,
-    "vdwRadius": 185,
+    "vdwRadius": null,
     "ionizationEnergies": [
       {
         "order": 1,
@@ -1895,7 +1893,7 @@ export const ELEMENTS: readonly Element[] = [
     "electronegativityPauling": 2.55,
     "atomicRadius": null,
     "covalentRadius": 120,
-    "vdwRadius": 190,
+    "vdwRadius": null,
     "ionizationEnergies": [
       {
         "order": 1,
@@ -1957,7 +1955,7 @@ export const ELEMENTS: readonly Element[] = [
     "electronegativityPauling": 2.96,
     "atomicRadius": null,
     "covalentRadius": 120,
-    "vdwRadius": 185,
+    "vdwRadius": null,
     "ionizationEnergies": [
       {
         "order": 1,
@@ -2015,9 +2013,9 @@ export const ELEMENTS: readonly Element[] = [
       8
     ],
     "electronegativityPauling": null,
-    "atomicRadius": 88,
+    "atomicRadius": null,
     "covalentRadius": 116,
-    "vdwRadius": 202,
+    "vdwRadius": null,
     "ionizationEnergies": [
       {
         "order": 1,
@@ -2067,9 +2065,9 @@ export const ELEMENTS: readonly Element[] = [
       1
     ],
     "electronegativityPauling": 0.82,
-    "atomicRadius": 248,
+    "atomicRadius": null,
     "covalentRadius": 220,
-    "vdwRadius": 303,
+    "vdwRadius": null,
     "ionizationEnergies": [
       {
         "order": 1,
@@ -2119,9 +2117,9 @@ export const ELEMENTS: readonly Element[] = [
       2
     ],
     "electronegativityPauling": 0.95,
-    "atomicRadius": 215,
+    "atomicRadius": null,
     "covalentRadius": 195,
-    "vdwRadius": 249,
+    "vdwRadius": null,
     "ionizationEnergies": [
       {
         "order": 1,
@@ -2171,7 +2169,7 @@ export const ELEMENTS: readonly Element[] = [
       2
     ],
     "electronegativityPauling": 1.22,
-    "atomicRadius": 180,
+    "atomicRadius": null,
     "covalentRadius": 190,
     "vdwRadius": null,
     "ionizationEnergies": [
@@ -2223,7 +2221,7 @@ export const ELEMENTS: readonly Element[] = [
       2
     ],
     "electronegativityPauling": 1.33,
-    "atomicRadius": 160,
+    "atomicRadius": null,
     "covalentRadius": 175,
     "vdwRadius": null,
     "ionizationEnergies": [
@@ -2275,7 +2273,7 @@ export const ELEMENTS: readonly Element[] = [
       1
     ],
     "electronegativityPauling": 1.6,
-    "atomicRadius": 146,
+    "atomicRadius": null,
     "covalentRadius": 164,
     "vdwRadius": null,
     "ionizationEnergies": [
@@ -2327,7 +2325,7 @@ export const ELEMENTS: readonly Element[] = [
       1
     ],
     "electronegativityPauling": 2.16,
-    "atomicRadius": 139,
+    "atomicRadius": null,
     "covalentRadius": 154,
     "vdwRadius": null,
     "ionizationEnergies": [
@@ -2386,7 +2384,7 @@ export const ELEMENTS: readonly Element[] = [
       2
     ],
     "electronegativityPauling": 1.9,
-    "atomicRadius": 136,
+    "atomicRadius": null,
     "covalentRadius": 147,
     "vdwRadius": null,
     "ionizationEnergies": [
@@ -2439,7 +2437,7 @@ export const ELEMENTS: readonly Element[] = [
       1
     ],
     "electronegativityPauling": 2.2,
-    "atomicRadius": 134,
+    "atomicRadius": null,
     "covalentRadius": 146,
     "vdwRadius": null,
     "ionizationEnergies": [
@@ -2495,7 +2493,7 @@ export const ELEMENTS: readonly Element[] = [
       1
     ],
     "electronegativityPauling": 2.28,
-    "atomicRadius": 134,
+    "atomicRadius": null,
     "covalentRadius": 142,
     "vdwRadius": null,
     "ionizationEnergies": [
@@ -2546,7 +2544,7 @@ export const ELEMENTS: readonly Element[] = [
       18
     ],
     "electronegativityPauling": 2.2,
-    "atomicRadius": 137,
+    "atomicRadius": null,
     "covalentRadius": 139,
     "vdwRadius": null,
     "ionizationEnergies": [
@@ -2604,7 +2602,7 @@ export const ELEMENTS: readonly Element[] = [
       1
     ],
     "electronegativityPauling": 1.93,
-    "atomicRadius": 144,
+    "atomicRadius": null,
     "covalentRadius": 145,
     "vdwRadius": null,
     "ionizationEnergies": [
@@ -2655,7 +2653,7 @@ export const ELEMENTS: readonly Element[] = [
       2
     ],
     "electronegativityPauling": 1.69,
-    "atomicRadius": 151,
+    "atomicRadius": null,
     "covalentRadius": 144,
     "vdwRadius": null,
     "ionizationEnergies": [
@@ -2707,9 +2705,9 @@ export const ELEMENTS: readonly Element[] = [
       3
     ],
     "electronegativityPauling": 1.78,
-    "atomicRadius": 167,
+    "atomicRadius": null,
     "covalentRadius": 142,
-    "vdwRadius": 193,
+    "vdwRadius": null,
     "ionizationEnergies": [
       {
         "order": 1,
@@ -2760,16 +2758,16 @@ export const ELEMENTS: readonly Element[] = [
       4
     ],
     "electronegativityPauling": 1.96,
-    "atomicRadius": 140,
+    "atomicRadius": null,
     "covalentRadius": 139,
-    "vdwRadius": 217,
+    "vdwRadius": null,
     "ionizationEnergies": [
       {
         "order": 1,
         "value": 708.6
       }
     ],
-    "electronAffinity": null,
+    "electronAffinity": 107.3,
     "oxidationStates": [
       {
         "value": 4,
@@ -2815,9 +2813,9 @@ export const ELEMENTS: readonly Element[] = [
       5
     ],
     "electronegativityPauling": 2.05,
-    "atomicRadius": 140,
+    "atomicRadius": null,
     "covalentRadius": 139,
-    "vdwRadius": 206,
+    "vdwRadius": null,
     "ionizationEnergies": [
       {
         "order": 1,
@@ -2873,9 +2871,9 @@ export const ELEMENTS: readonly Element[] = [
       6
     ],
     "electronegativityPauling": 2.1,
-    "atomicRadius": 140,
+    "atomicRadius": null,
     "covalentRadius": 138,
-    "vdwRadius": 206,
+    "vdwRadius": null,
     "ionizationEnergies": [
       {
         "order": 1,
@@ -2933,9 +2931,9 @@ export const ELEMENTS: readonly Element[] = [
       7
     ],
     "electronegativityPauling": 2.66,
-    "atomicRadius": 140,
+    "atomicRadius": null,
     "covalentRadius": 139,
-    "vdwRadius": 198,
+    "vdwRadius": null,
     "ionizationEnergies": [
       {
         "order": 1,
@@ -2997,9 +2995,9 @@ export const ELEMENTS: readonly Element[] = [
       8
     ],
     "electronegativityPauling": null,
-    "atomicRadius": 108,
+    "atomicRadius": null,
     "covalentRadius": 140,
-    "vdwRadius": 216,
+    "vdwRadius": null,
     "ionizationEnergies": [
       {
         "order": 1,
@@ -3058,9 +3056,9 @@ export const ELEMENTS: readonly Element[] = [
       1
     ],
     "electronegativityPauling": 0.79,
-    "atomicRadius": 265,
+    "atomicRadius": null,
     "covalentRadius": 244,
-    "vdwRadius": 343,
+    "vdwRadius": null,
     "ionizationEnergies": [
       {
         "order": 1,
@@ -3111,9 +3109,9 @@ export const ELEMENTS: readonly Element[] = [
       2
     ],
     "electronegativityPauling": 0.89,
-    "atomicRadius": 222,
+    "atomicRadius": null,
     "covalentRadius": 215,
-    "vdwRadius": 268,
+    "vdwRadius": null,
     "ionizationEnergies": [
       {
         "order": 1,
@@ -3163,7 +3161,7 @@ export const ELEMENTS: readonly Element[] = [
       2
     ],
     "electronegativityPauling": 1.1,
-    "atomicRadius": 187,
+    "atomicRadius": null,
     "covalentRadius": 207,
     "vdwRadius": null,
     "ionizationEnergies": [
@@ -3215,7 +3213,7 @@ export const ELEMENTS: readonly Element[] = [
       2
     ],
     "electronegativityPauling": 1.12,
-    "atomicRadius": 182,
+    "atomicRadius": null,
     "covalentRadius": 204,
     "vdwRadius": null,
     "ionizationEnergies": [
@@ -3271,7 +3269,7 @@ export const ELEMENTS: readonly Element[] = [
       2
     ],
     "electronegativityPauling": 1.13,
-    "atomicRadius": 182,
+    "atomicRadius": null,
     "covalentRadius": 203,
     "vdwRadius": null,
     "ionizationEnergies": [
@@ -3326,7 +3324,7 @@ export const ELEMENTS: readonly Element[] = [
       2
     ],
     "electronegativityPauling": 1.14,
-    "atomicRadius": 182,
+    "atomicRadius": null,
     "covalentRadius": 201,
     "vdwRadius": null,
     "ionizationEnergies": [
@@ -3377,7 +3375,7 @@ export const ELEMENTS: readonly Element[] = [
       2
     ],
     "electronegativityPauling": 1.13,
-    "atomicRadius": 181,
+    "atomicRadius": null,
     "covalentRadius": 199,
     "vdwRadius": null,
     "ionizationEnergies": [
@@ -3429,7 +3427,7 @@ export const ELEMENTS: readonly Element[] = [
       2
     ],
     "electronegativityPauling": 1.17,
-    "atomicRadius": 180,
+    "atomicRadius": null,
     "covalentRadius": 198,
     "vdwRadius": null,
     "ionizationEnergies": [
@@ -3485,7 +3483,7 @@ export const ELEMENTS: readonly Element[] = [
       2
     ],
     "electronegativityPauling": null,
-    "atomicRadius": 204,
+    "atomicRadius": null,
     "covalentRadius": 198,
     "vdwRadius": null,
     "ionizationEnergies": [
@@ -3541,7 +3539,7 @@ export const ELEMENTS: readonly Element[] = [
       2
     ],
     "electronegativityPauling": 1.2,
-    "atomicRadius": 180,
+    "atomicRadius": null,
     "covalentRadius": 196,
     "vdwRadius": null,
     "ionizationEnergies": [
@@ -3593,7 +3591,7 @@ export const ELEMENTS: readonly Element[] = [
       2
     ],
     "electronegativityPauling": null,
-    "atomicRadius": 178,
+    "atomicRadius": null,
     "covalentRadius": 194,
     "vdwRadius": null,
     "ionizationEnergies": [
@@ -3645,7 +3643,7 @@ export const ELEMENTS: readonly Element[] = [
       2
     ],
     "electronegativityPauling": 1.22,
-    "atomicRadius": 177,
+    "atomicRadius": null,
     "covalentRadius": 192,
     "vdwRadius": null,
     "ionizationEnergies": [
@@ -3697,7 +3695,7 @@ export const ELEMENTS: readonly Element[] = [
       2
     ],
     "electronegativityPauling": 1.23,
-    "atomicRadius": 176.6,
+    "atomicRadius": null,
     "covalentRadius": 192,
     "vdwRadius": null,
     "ionizationEnergies": [
@@ -3749,7 +3747,7 @@ export const ELEMENTS: readonly Element[] = [
       2
     ],
     "electronegativityPauling": 1.24,
-    "atomicRadius": 175.7,
+    "atomicRadius": null,
     "covalentRadius": 189,
     "vdwRadius": null,
     "ionizationEnergies": [
@@ -3801,7 +3799,7 @@ export const ELEMENTS: readonly Element[] = [
       2
     ],
     "electronegativityPauling": 1.25,
-    "atomicRadius": 174.6,
+    "atomicRadius": null,
     "covalentRadius": 190,
     "vdwRadius": null,
     "ionizationEnergies": [
@@ -3857,7 +3855,7 @@ export const ELEMENTS: readonly Element[] = [
       2
     ],
     "electronegativityPauling": null,
-    "atomicRadius": 194,
+    "atomicRadius": null,
     "covalentRadius": 187,
     "vdwRadius": null,
     "ionizationEnergies": [
@@ -3913,7 +3911,7 @@ export const ELEMENTS: readonly Element[] = [
       2
     ],
     "electronegativityPauling": 1.27,
-    "atomicRadius": 173.4,
+    "atomicRadius": null,
     "covalentRadius": 187,
     "vdwRadius": null,
     "ionizationEnergies": [
@@ -3967,7 +3965,7 @@ export const ELEMENTS: readonly Element[] = [
       2
     ],
     "electronegativityPauling": 1.3,
-    "atomicRadius": 159,
+    "atomicRadius": null,
     "covalentRadius": 175,
     "vdwRadius": null,
     "ionizationEnergies": [
@@ -4020,7 +4018,7 @@ export const ELEMENTS: readonly Element[] = [
       2
     ],
     "electronegativityPauling": 1.5,
-    "atomicRadius": 146,
+    "atomicRadius": null,
     "covalentRadius": 170,
     "vdwRadius": null,
     "ionizationEnergies": [
@@ -4074,7 +4072,7 @@ export const ELEMENTS: readonly Element[] = [
       2
     ],
     "electronegativityPauling": 2.36,
-    "atomicRadius": 139,
+    "atomicRadius": null,
     "covalentRadius": 162,
     "vdwRadius": null,
     "ionizationEnergies": [
@@ -4128,7 +4126,7 @@ export const ELEMENTS: readonly Element[] = [
       2
     ],
     "electronegativityPauling": 1.9,
-    "atomicRadius": 137,
+    "atomicRadius": null,
     "covalentRadius": 151,
     "vdwRadius": null,
     "ionizationEnergies": [
@@ -4185,7 +4183,7 @@ export const ELEMENTS: readonly Element[] = [
       2
     ],
     "electronegativityPauling": 2.2,
-    "atomicRadius": 135,
+    "atomicRadius": null,
     "covalentRadius": 144,
     "vdwRadius": null,
     "ionizationEnergies": [
@@ -4239,7 +4237,7 @@ export const ELEMENTS: readonly Element[] = [
       2
     ],
     "electronegativityPauling": 2.2,
-    "atomicRadius": 136,
+    "atomicRadius": null,
     "covalentRadius": 141,
     "vdwRadius": null,
     "ionizationEnergies": [
@@ -4297,7 +4295,7 @@ export const ELEMENTS: readonly Element[] = [
       1
     ],
     "electronegativityPauling": 2.28,
-    "atomicRadius": 139,
+    "atomicRadius": null,
     "covalentRadius": 136,
     "vdwRadius": null,
     "ionizationEnergies": [
@@ -4355,7 +4353,7 @@ export const ELEMENTS: readonly Element[] = [
       1
     ],
     "electronegativityPauling": 2.54,
-    "atomicRadius": 144,
+    "atomicRadius": null,
     "covalentRadius": 136,
     "vdwRadius": null,
     "ionizationEnergies": [
@@ -4412,9 +4410,9 @@ export const ELEMENTS: readonly Element[] = [
       2
     ],
     "electronegativityPauling": 2,
-    "atomicRadius": 151,
+    "atomicRadius": null,
     "covalentRadius": 132,
-    "vdwRadius": 223,
+    "vdwRadius": null,
     "ionizationEnergies": [
       {
         "order": 1,
@@ -4471,9 +4469,9 @@ export const ELEMENTS: readonly Element[] = [
       3
     ],
     "electronegativityPauling": 1.62,
-    "atomicRadius": 170,
+    "atomicRadius": null,
     "covalentRadius": 145,
-    "vdwRadius": 196,
+    "vdwRadius": null,
     "ionizationEnergies": [
       {
         "order": 1,
@@ -4532,9 +4530,9 @@ export const ELEMENTS: readonly Element[] = [
       4
     ],
     "electronegativityPauling": 2.33,
-    "atomicRadius": 175,
+    "atomicRadius": null,
     "covalentRadius": 146,
-    "vdwRadius": 202,
+    "vdwRadius": null,
     "ionizationEnergies": [
       {
         "order": 1,
@@ -4588,9 +4586,9 @@ export const ELEMENTS: readonly Element[] = [
       5
     ],
     "electronegativityPauling": 2.02,
-    "atomicRadius": 156,
+    "atomicRadius": null,
     "covalentRadius": 148,
-    "vdwRadius": 207,
+    "vdwRadius": null,
     "ionizationEnergies": [
       {
         "order": 1,
@@ -4759,7 +4757,7 @@ export const ELEMENTS: readonly Element[] = [
       8
     ],
     "electronegativityPauling": null,
-    "atomicRadius": 120,
+    "atomicRadius": null,
     "covalentRadius": 150,
     "vdwRadius": null,
     "ionizationEnergies": [
@@ -4929,7 +4927,7 @@ export const ELEMENTS: readonly Element[] = [
       }
     ],
     "standardState": "solid",
-    "meltingPoint": null,
+    "meltingPoint": 1323,
     "boilingPoint": 3500,
     "density": 10.07,
     "discoveredYear": 1899,
@@ -5676,7 +5674,7 @@ export const ELEMENTS: readonly Element[] = [
       "he": "לורנציום"
     },
     "atomicMass": {
-      "value": 262,
+      "value": 266,
       "kind": "longest-lived-isotope"
     },
     "period": 7,
@@ -6023,7 +6021,7 @@ export const ELEMENTS: readonly Element[] = [
       "he": "מייטנריום"
     },
     "atomicMass": {
-      "value": 278,
+      "value": 277,
       "kind": "longest-lived-isotope"
     },
     "group": 9,
@@ -6070,7 +6068,7 @@ export const ELEMENTS: readonly Element[] = [
       "he": "דרמשטטיום"
     },
     "atomicMass": {
-      "value": 281,
+      "value": 282,
       "kind": "longest-lived-isotope"
     },
     "group": 10,
@@ -6258,7 +6256,7 @@ export const ELEMENTS: readonly Element[] = [
       "he": "פלרוביום"
     },
     "atomicMass": {
-      "value": 289,
+      "value": 290,
       "kind": "longest-lived-isotope"
     },
     "group": 14,
@@ -6456,7 +6454,7 @@ export const ELEMENTS: readonly Element[] = [
       "he": "אוגנסון"
     },
     "atomicMass": {
-      "value": 294,
+      "value": 295,
       "kind": "longest-lived-isotope"
     },
     "group": 18,

@@ -5,25 +5,22 @@ import type { DataSource } from '../../src/types.js';
  * (and this library's own README) can audit provenance and license terms.
  *
  * IMPORTANT: `REFERENCE_COMPILATION` covers properties that are NOT yet
- * cross-checked against a single primary public-domain source (radii,
- * electronegativity, ionization energies beyond the first — see
- * `FIRST_IONIZATION_ENERGY_SOURCE` for the first, which IS verified against
- * NIST SRD 111 — electron affinity, melting/boiling point, density,
- * oxidation states, colors, discovery metadata, appearance/summary text).
- * These are standard,
- * widely-attested reference values (not copied from Wikipedia or any other
- * CC BY-SA text), but per the project rules they are flagged here as a
- * TODO: verify precision/uncertainty digits against primary literature
- * (e.g. CRC Handbook of Chemistry and Physics, NIST WebBook, original
- * journal articles) before relying on them for anything beyond general
- * reference use.
+ * cross-checked against a primary source (electronegativity, ionization
+ * energies beyond the first — see `FIRST_IONIZATION_ENERGY_SOURCE` for the
+ * first, which was checked against NIST SRD 111 — electron affinity,
+ * melting/boiling point, density, oxidation states, colors, discovery
+ * metadata, appearance/summary text). The repo does not document a specific
+ * source for these values. Verify them against primary literature (e.g. CRC
+ * Handbook of Chemistry and Physics, NIST WebBook, original journal
+ * articles) before relying on them for anything beyond general reference
+ * use. The only exceptions are listed in the README "Data status" table.
  */
 export const ATOMIC_MASS_SOURCE: DataSource = {
   name:
     'CIAAW Standard Atomic Weights 2024 table (IUPAC "Atomic Weights 2021" report, with ' +
     'gadolinium/lutetium/zirconium revised by CIAAW in 2024) / NIST SP 966',
   url: 'https://ciaaw.org/atomic-weights.htm',
-  license: 'Public domain / IUPAC factual data',
+  license: 'Terms not reviewed (CIAAW / IUPAC)',
   retrievedAt: '2026-11-17',
   notes:
     "See `AtomicMassKind` in src/types.ts for the 'standard' / 'conventional' / " +
@@ -51,7 +48,7 @@ export const ATOMIC_MASS_SOURCE: DataSource = {
 export const FIRST_IONIZATION_ENERGY_SOURCE: DataSource = {
   name: 'NIST SRD 111 — Ground Levels and Ionization Energies for the Neutral Atoms (2013 survey)',
   url: 'https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html',
-  license: 'Public domain (US government work)',
+  license: 'Terms under review (NIST data)',
   retrievedAt: '2026-11-17',
   notes:
     'Values converted from eV to kJ/mol using 1 eV = 96.48533212 kJ/mol. NIST flags some ' +
@@ -64,7 +61,7 @@ export const FIRST_IONIZATION_ENERGY_SOURCE: DataSource = {
 export const GROUND_STATE_CONFIG_SOURCE: DataSource = {
   name: 'NIST Atomic Spectra Database — Ground Levels and Ionization Energies',
   url: 'https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html',
-  license: 'Public domain (US government work)',
+  license: 'Terms under review (NIST data)',
   retrievedAt: '2026-11-17',
   notes:
     'Configurations for Z=104-118 are theoretical predictions (relativistic calculations), ' +
@@ -72,33 +69,25 @@ export const GROUND_STATE_CONFIG_SOURCE: DataSource = {
 };
 
 /**
- * Attribution for the three radius fields. Each uses a different, named
+ * Attribution for the radius fields. Only covalentRadius currently carries values;
  * physical definition/scale — they are not interchangeable and should not be
  * compared across field (e.g. an element's atomicRadius and covalentRadius
  * come from different underlying definitions, not just different sources).
  */
 export const RADIUS_SCALE_SOURCE: DataSource = {
   name:
-    'atomicRadius: Slater empirical atomic radii (J.C. Slater, J. Chem. Phys. 41, 3199, 1964); ' +
-    'covalentRadius: single-bond covalent radii (Cordero et al., Dalton Trans., 2832-2838, ' +
-    '2008); vdwRadius: Bondi-type van der Waals radii (A. Bondi, J. Phys. Chem. 68, 441, 1964), ' +
-    'extended per Mantina et al. (J. Phys. Chem. A 113, 5806, 2009) and Alvarez ' +
-    '(Dalton Trans. 42, 8617, 2013)',
-  license:
-    'Values reproduced from these peer-reviewed compilations are factual/physical-constant data',
+    'atomicRadius and vdwRadius: withheld (always null in this release, no source checked yet); ' +
+    'covalentRadius: single-bond covalent radii (Cordero et al., Dalton Trans., 2832-2838, 2008)',
+  license: 'Not reviewed: the terms of the cited radius compilation have not been checked yet',
   retrievedAt: '2026-11-17',
   notes:
-    'All three are in picometres (pm). `null` means no reliable value exists under that ' +
-    'specific scale for that element (common for transition metals/lanthanides/actinides in ' +
-    'the vdwRadius case, and for most elements beyond Cf in all three cases). ' +
-    'TODO(maintainer): vdwRadius currently mixes scales across elements (Bondi 1964 extended ' +
-    'ad hoc by Mantina et al. 2009 and Alvarez 2013, picked element-by-element rather than from ' +
-    'one table) and is null for 78 of 118 elements (computed from raw-elements.ts; 59 of those ' +
-    'are cases where scripts/compare-pubchem.ts finds PubChem *does* publish a value, i.e. a ' +
-    'real data gap, not just a both-sources-unknown case). Pick ONE ' +
-    'published table with a year (e.g. ' +
-    '"Alvarez 2013" or "Mantina et al. 2009" alone) and re-derive every value from it before ' +
-    'relying on vdwRadius for cross-element comparison.',
+    'atomicRadius and vdwRadius are always null in this release: they are withheld until checked ' +
+    'against their primary sources. covalentRadius is in picometres (pm); `null` means no ' +
+    'value is available for that element (the source paper covers elements up to Z = 96). ' +
+    'covalentRadius status: 28 of 29 values that could be derived from the paper supporting ' +
+    'information (bond-length sums and the Mogul comparison) match it within 1 pm; I differs by ' +
+    '1 pm (139 here, 140 in the supporting table, within its stated uncertainty). The full table ' +
+    'of the paper was not available, so the remaining values are not verified.',
 };
 
 /**
@@ -116,22 +105,25 @@ export const DENSITY_CONDITIONS_SOURCE: DataSource = {
 };
 
 export const REFERENCE_COMPILATION_SOURCE: DataSource = {
-  name: 'Standard reference compilation (CRC Handbook of Chemistry and Physics; NIST WebBook)',
-  license: 'Factual/physical-constant data; not copied from any CC BY-SA text',
+  name: 'Reference compilation (specific source not documented)',
+  license: 'Not reviewed: the origin and terms of these values have not been checked',
   retrievedAt: '2026-11-17',
   notes:
-    'TODO(maintainer): verify precision/uncertainty digits for radii, electronegativity, ' +
-    'ionization energies beyond the first, electron affinity, melting/boiling point, density, ' +
-    'and oxidation states against primary literature before relying on them for ' +
-    'publication-grade accuracy. A confidence pass (see chat history) already nulled out the ' +
-    'lowest-confidence guesses (flat actinide electronegativity filler, several Bk/Cf/Es ' +
-    'thermophysical values, unconfirmed Rf/Db/Sg/Cn ionization energies, and the 9 ' +
-    'unconfirmed superheavy-element colors) rather than keep them as invented-looking numbers. ' +
+    'Not verified against primary literature: electronegativity, ionization energies beyond ' +
+    'the first, electron affinity, melting/boiling point, density, oxidation states, colors, ' +
+    'discovery metadata and appearance/summary text. The repo does not document a specific ' +
+    'source for these values; check them against primary literature before relying on them ' +
+    'for publication-grade accuracy. Exception: Ge and Sn electronAffinity were checked ' +
+    'against Andersen, Haugen, Hotop, J. Phys. Chem. Ref. Data 28, 1511 (1999), Table 3. ' +
+    'Low-confidence values (flat actinide electronegativity filler, several Bk/Cf/Es ' +
+    'thermophysical values, unconfirmed Rf/Db/Sg/Cn ionization energies, the 9 unconfirmed ' +
+    'superheavy-element colors) and values that disagreed with PubChem without a settled ' +
+    'third source were set to null rather than kept. ' +
     'meltingPoint/boilingPoint are both reported at 1 atm; `null` means the substance does not ' +
     'melt/boil at 1 atm at all (e.g. helium has no melting point at 1 atm down to 0 K) or ' +
-    'sublimates/decomposes instead of following a normal solid->liquid->gas path at 1 atm — see ' +
-    'the per-element comment in raw-elements.ts for the specific reason and the removed old ' +
-    'value, where applicable.',
+    'sublimates/decomposes instead of following a normal solid->liquid->gas path at 1 atm; ' +
+    'see the per-element comment in raw-elements.ts for the specific reason and the removed ' +
+    'old value, where applicable.',
 };
 
 /**

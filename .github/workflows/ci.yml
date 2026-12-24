@@ -4,22 +4,65 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [main]
 
 jobs:
-  build:
+  check:
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        node-version: [18.18.x, 20.x, 22.x]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: ${{ matrix.node-version }}
-          cache: 'npm'
+          node-version: 24
+          cache: npm
       - run: npm ci
+      - run: npm run build
       - run: npm run lint
       - run: npm run typecheck
+      - run: npm run format:check
       - run: npm test
-      - run: npm run build
+      - run: npm run check:todos
+      - run: npm run check:generated
+      - run: npx publint
+      - run: npx @arethetypeswrong/cli --pack .
+      - run: npm pack
+      - uses: actions/upload-artifact@v4
+        with:
+          name: package
+          path: '*.tgz'
+
+  consumer:
+    needs: check
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [18, 20, 22]
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: package
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Install the tarball and run it as ESM and CJS
+        run: |
+          mkdir consumer && cd consumer
+          npm init -y
+          npm install ../*.tgz
+          cat > smoke.mjs <<'EOF'
+          import { getElement, molarMass, UnknownElementError } from '@mikyviz/periodic-table';
+          import { getIsotopes } from '@mikyviz/periodic-table/isotopes';
+          if (getElement('Fe')?.symbol !== 'Fe') throw new Error('getElement');
+          if (Math.abs(molarMass('H2O') - 18.015) > 0.001) throw new Error('molarMass');
+          if (getIsotopes('Sn').length !== 10) throw new Error('isotopes');
+          try { getIsotopes('Xx'); throw new Error('no error'); } catch (e) { if (!(e instanceof UnknownElementError)) throw new Error('instanceof'); }
+          console.log('esm ok');
+          EOF
+          cat > smoke.cjs <<'EOF'
+          const { getElement, UnknownElementError } = require('@mikyviz/periodic-table');
+          const { getIsotopes } = require('@mikyviz/periodic-table/isotopes');
+          if (getElement('Fe')?.symbol !== 'Fe') throw new Error('getElement');
+          try { getIsotopes('Xx'); throw new Error('no error'); } catch (e) { if (!(e instanceof UnknownElementError)) throw new Error('instanceof'); }
+          console.log('cjs ok');
+          EOF
+          node smoke.mjs
+          node smoke.cjs
